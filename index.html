@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Юрий Юрченко · Портфолио</title>
+
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2190-21FF,U+00B3,U+20BD}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(fonts/inter-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2190-21FF,U+00B3,U+20BD}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2190-21FF,U+00B3,U+20BD}
+@font-face{font-family:Inter;font-weight:800;font-display:swap;src:url(fonts/inter-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;font-weight:800;font-display:swap;src:url(fonts/inter-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2190-21FF,U+00B3,U+20BD}
+@font-face{font-family:Inter;font-weight:900;font-display:swap;src:url(fonts/inter-cyrillic-900-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;font-weight:900;font-display:swap;src:url(fonts/inter-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2190-21FF,U+00B3,U+20BD}
+@font-face{font-family:'JetBrains Mono';font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'JetBrains Mono';font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+00B3}
+@font-face{font-family:'JetBrains Mono';font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'JetBrains Mono';font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+00B3}
+:root{--ink:#0a0a0a;--paper:#fff;--grey:#6b6b6b;--line:#0a0a0a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;gap:16px}
+.bar b{font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+.bar nav{display:flex;gap:20px;flex-wrap:wrap}
+.bar nav a{text-decoration:none}
+.bar nav a:hover{text-decoration:underline}
+.pdf{border:1.5px solid var(--ink);padding:7px 12px;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.pdf:hover{background:var(--ink);color:#fff}
+/* hero */
+.hero{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:end}
+.hero h1{margin:0;font-size:clamp(64px,11vw,168px);line-height:.84;font-weight:900;letter-spacing:-.05em;text-transform:uppercase}
+.hero .lead{margin:28px 0 0;font-size:clamp(20px,2.2vw,28px);line-height:1.2;font-weight:600;letter-spacing:-.015em;max-width:760px}
+.hero .sub{margin:16px 0 0;max-width:640px;color:#2a2a2a}
+.hero img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1) contrast(1.05);display:block}
+.top{display:flex;justify-content:space-between;margin-bottom:40px}
+.statsbar{border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.stat{padding:22px 20px 20px 0;border-right:1px solid var(--line);margin-right:20px}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:44px;line-height:1;font-weight:900;letter-spacing:-.04em}
+.stat span{display:block;margin-top:8px;font-size:13px;line-height:1.35;color:#2a2a2a}
+/* ticker */
+.ticker{overflow:hidden;border-bottom:1px solid var(--line);white-space:nowrap}
+.ticker div{display:inline-block;padding:12px 0;animation:tick 40s linear infinite}
+.ticker span{margin:0 28px}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none}}
+/* filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap;padding:28px 0 8px}
+.chip{font:500 14px Inter,system-ui,sans-serif;border:1.5px solid var(--ink);background:#fff;color:var(--ink);padding:10px 16px;min-height:44px;cursor:pointer}
+.chip.on,.chip:hover{background:var(--ink);color:#fff}
+/* project */
+.proj{border-top:1.5px solid var(--line);padding:40px 0 56px}
+.proj[hidden]{display:none}
+.ph{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px}
+.pn{font-size:13px}
+.meta{display:flex;gap:18px;margin:0 0 10px;color:var(--grey)}
+.proj h2{margin:0;font-size:clamp(30px,4vw,56px);line-height:.95;font-weight:900;letter-spacing:-.035em;text-transform:uppercase}
+.role{margin:12px 0 0;font-weight:600}
+.pb{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;margin-top:28px}
+.ptext{grid-column:2;max-width:760px}
+.ptext p{margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:0;margin-top:22px;border-top:1px solid var(--line)}
+.fact{padding:12px 28px 0 0;min-width:150px}
+.fact b{display:block;font-size:30px;font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.fact span{font-size:13px;color:#2a2a2a}
+.ext{display:inline-flex;align-items:center;gap:6px;margin-top:20px;font-weight:600;min-height:44px}
+.gallery{grid-column:1/-1;display:grid;grid-template-columns:repeat(var(--c),1fr);gap:12px;margin-top:8px}
+.blk{grid-column:1/-1;margin-top:34px}
+.vid{display:block;color:inherit;text-decoration:none}.vid .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:rgba(10,10,10,.82);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;padding-left:4px;transition:transform .25s}.vid:hover .play{transform:scale(1.1)}.vt{display:flex;justify-content:space-between;gap:12px;padding-top:10px;align-items:baseline}.vt b{font-size:15px}.sublab{margin:0 0 14px;color:#555}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;text-align:left}
+.tt{aspect-ratio:16/9;border:1.5px solid var(--ink);padding:22px;display:flex;flex-direction:column;justify-content:space-between}.tt b{font-size:clamp(18px,2.2vw,28px);line-height:1.1;letter-spacing:-.02em}.tt.inv{background:var(--ink);color:#fff}
+.tiles .shot{border:1px solid var(--line)}
+.media ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}.media li{display:grid;grid-template-columns:1.3fr 1fr 1.3fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}.mnote{margin:0 0 14px;font-size:18px;font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px}.links .ext{margin-top:0}
+
+.shot{position:relative;display:block;width:100%;aspect-ratio:var(--ar);margin:0;padding:0;border:0;background:#f1f1f1;cursor:zoom-in;overflow:hidden}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.shot:hover img{transform:scale(1.03)}
+@media (prefers-reduced-motion:reduce){.shot img{transition:none}.shot:hover img{transform:none}}
+.shot:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.nda{grid-column:1/-1;border:1.5px dashed var(--ink);padding:22px 24px;display:flex;gap:20px;align-items:baseline;margin-top:14px}
+.nda p{margin:0}
+.reveal{opacity:1;transform:none}
+.js .reveal{opacity:.001;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+/* footer */
+footer{background:var(--ink);color:#fff;padding:64px 0 40px;margin-top:40px}
+footer h2{margin:0;font-size:clamp(44px,8vw,120px);line-height:.88;font-weight:900;letter-spacing:-.05em;text-transform:uppercase}
+.contacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px;border-top:1px solid #fff;padding-top:18px}
+.contacts a{text-decoration:none;display:block;font-size:18px;font-weight:600;margin-top:6px}
+.contacts a:hover{text-decoration:underline}
+.contacts .mono{color:#bdbdbd}
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:50}
+.lb.open{display:flex}
+.lb img{max-width:92vw;max-height:86vh;display:block}
+.lb button{position:absolute;background:none;border:1.5px solid #fff;color:#fff;font:500 14px "JetBrains Mono",monospace;min-width:48px;min-height:48px;cursor:pointer}
+.lb button:hover{background:#fff;color:#000}
+.lb .x{top:20px;right:20px}.lb .pv{left:20px}.lb .nx{right:20px}
+.lb .cnt{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:#fff}
+@media (max-width:860px){
+ .wrap{padding:0 18px}
+ .bar nav{display:none}
+ .hero .wrap{grid-template-columns:1fr}
+ .hero img{max-width:260px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stat{border-bottom:1px solid var(--line)}
+ .ph,.pb{grid-template-columns:1fr}
+ .ptext{grid-column:1}
+ .gallery{grid-template-columns:repeat(var(--mc),1fr)}
+ .media li{grid-template-columns:1fr;gap:4px}
+ .contacts{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><b>Юрий Юрченко</b><nav class="mono"><a href="#work">Проекты</a><a href="#contacts">Контакты</a></nav><span style="display:flex;gap:8px"><a class="pdf mono" href="Yurchenko_portfolio.pdf" download>PDF</a><a class="pdf mono" href="#contacts">Связаться</a></span></div></div>
+
+<section class="hero"><div class="wrap">
+ <div>
+  <div class="top mono"><span>Портфолио / 2026</span><span>Москва</span></div>
+  <h1>Юрий<br>Юрченко</h1>
+  <p class="lead">Специалист по рекламе и связям с общественностью. Коммуникации, мероприятия, визуальные решения.</p>
+  <p class="sub">Студент 4 курса РЭУ им. Г. В. Плеханова, направление «Реклама и связи с общественностью», выпуск 2027. С сентября 2025 года отвечаю за дизайн и идеи кафедры маркетинга, с апреля 2026-го работаю там лаборантом-исследователем. Как диджей YUKA³ играю на вечеринках RENAISSANCE × RNDM и делаю собственные события.</p>
+ </div>
+ <img src="img/portrait.jpg" alt="Юрий Юрченко, портрет">
+</div></section>
+
+<div class="statsbar"><div class="wrap stats">
+ <div class="stat"><b data-n="497">497</b><span>публикаций в Telegram-канале кафедры</span></div>
+ <div class="stat"><b data-n="12">12</b><span>презентаций кафедры для партнёров и абитуриентов</span></div>
+ <div class="stat"><b data-n="2">2</b><span>сета в RNDM Club в прайм-тайм</span></div>
+ <div class="stat"><b data-n="8">8</b><span>артистов на собственном вечере XXII</span></div>
+ <div class="stat"><b data-n="126">126</b><span>публикаций DEX в учебном исследовании</span></div>
+</div></div>
+
+<div class="ticker mono" aria-hidden="true"><div><span>PR</span><span>Реклама</span><span>Мероприятия</span><span>SMM</span><span>Партнёрства</span><span>Исследования</span><span>Айдентика</span><span>Сайты</span><span>ИИ-автоматизация</span><span>PR</span><span>Реклама</span><span>Мероприятия</span><span>SMM</span><span>Партнёрства</span><span>Исследования</span><span>Айдентика</span><span>Сайты</span><span>ИИ-автоматизация</span></div></div>
+
+<main class="wrap" id="work">
+ <div class="filters" role="group" aria-label="Фильтр проектов"><button class="chip on" data-f="all" aria-pressed="true">Все</button><button class="chip" data-f="comm" aria-pressed="false">Коммуникации</button><button class="chip" data-f="event" aria-pressed="false">Мероприятия</button><button class="chip" data-f="strat" aria-pressed="false">Стратегия</button><button class="chip" data-f="design" aria-pressed="false">Дизайн</button></div>
+ 
+<article class="proj reveal" id="channel" data-cat="comm">
+  <header class="ph">
+    <div class="pn mono">01</div>
+    <div class="pt">
+      <p class="mono meta"><span>Коммуникации · SMM</span><span>2025–2026</span></p>
+      <h2>Telegram-канал «Плехановский маркетинг»</h2>
+      <p class="role">Визуальная система, рубрики, ИИ-автоматизация</p>
+    </div>
+  </header>
+  <div class="pb">
+    <div class="ptext"><p>Канал кафедры маркетинга РЭУ: новости индустрии, жизнь кафедры, учебные рубрики. Я собрал визуальную систему канала: рубрику «Маркетинговый алфавит» с объёмными буквами-терминами, Cookie marketing, шаблоны новостей, анонсов и праздничных постов. С сентября 2026 года посты готовятся через ChatGPT и Make: черновик уходит на согласование рабочей группе кафедры и выходит по расписанию, два поста в день.</p><div class="facts"><div class="fact"><b>497</b><span>публикаций в выгрузке канала</span></div><div class="fact"><b>10</b><span>месяцев: октябрь 2025 – август 2026</span></div><div class="fact"><b>2</b><span>поста в день по расписанию</span></div></div></div>
+    <div class="gallery" style="--ar:1/1;--c:4;--mc:2"><button class="shot" data-src="img/abc1.jpg" aria-label="Открыть изображение"><img src="img/abc1.jpg" width="1000" height="1000" loading="lazy" alt=""></button><button class="shot" data-src="img/ai07.jpg" aria-label="Открыть изображение"><img src="img/ai07.jpg" width="1000" height="1000" loading="lazy" alt=""></button><button class="shot" data-src="img/cookie1.jpg" aria-label="Открыть изображение"><img src="img/cookie1.jpg" width="1000" height="1000" loading="lazy" alt=""></button><button class="shot" data-src="img/abc12.jpg" aria-label="Открыть изображение"><img src="img/abc12.jpg" width="1000" height="1000" loading="lazy" alt=""></button><button class="shot" data-src="img/ai02.jpg" aria-label="Открыть изображение"><img src="img/ai02.jpg" width="1000" height="1000" loading="lazy" alt=""></button><button class="shot" data-src="img/abc6.jpg" aria-label="Открыть изображение"><img src="img/abc6.jpg" width="1000" height="1000" loading="lazy" alt=""></button><button class="shot" data-src="img/ai10.jpg" aria-label="Открыть изображение"><img src="img/ai10.jpg" width="1000" height="1000" loading="lazy" alt=""></button><button class="shot" data-src="img/abc2.jpg" aria-label="Открыть изображение"><img src="img/abc2.jpg" width="1000" height="1000" loading="lazy" alt=""></button><button class="shot" data-src="img/ai08.jpg" aria-label="Открыть изображение"><img src="img/ai08.jpg" width="1000" height="1000" loading="lazy" alt=""></button><button class="shot" data-src="img/ai03.jpg" aria-label="Открыть изображение"><img src="img/ai03.jpg" width="1000" height="1000" loading="lazy" alt=""></button><button class="shot" data-src="img/abc7.jpg" aria-label="Открыть изображение"><img src="img/abc7.jpg" width="1000" height="1000" loading="lazy" alt=""></button><button class="shot" data-src="img/ai11.jpg" aria-label="Открыть изображение"><img src="img/ai11.jpg" width="1000" height="1000" loading="lazy" alt=""></button><button class="shot" data-src="img/abc4.jpg" aria-label="Открыть изображение"><img src="img/abc4.jpg" width="1000" height="1000" loading="lazy" alt=""></button><button class="shot" data-src="img/ai05.jpg" aria-label="Открыть изображение"><img src="img/ai05.jpg" width="1000" height="1000" loading="lazy" alt=""></button><button class="shot" data-src="img/cookie2.jpg" aria-label="Открыть изображение"><img src="img/cookie2.jpg" width="1000" height="1000" loading="lazy" alt=""></button><button class="shot" data-src="img/abc8.jpg" aria-label="Открыть изображение"><img src="img/abc8.jpg" width="1000" height="1000" loading="lazy" alt=""></button></div>
+  </div>
+</article>
+<article class="proj reveal" id="week" data-cat="event">
+  <header class="ph">
+    <div class="pn mono">02</div>
+    <div class="pt">
+      <p class="mono meta"><span>Мероприятия · айдентика</span><span>2025–2026</span></p>
+      <h2>Неделя маркетинга РЭУ</h2>
+      <p class="role">Айдентика, афиши, приглашения, карточки спикеров</p>
+    </div>
+  </header>
+  <div class="pb">
+    <div class="ptext"><p>Ежегодная неделя кафедры с партнёрами РОМИР и «Сбер Маркетинг». Для 2025 года я придумал айдентику «Неделя маааааркетинга» с растянутой буквой, сделал афиши, программу, именные приглашения, карточки спикеров и благодарности участникам конкурса. В 2026 году сделал афишу «Креативного конкурса» в типографике рекламного табло.</p><div class="facts"><div class="fact"><b>27–31.10.2025</b><span>Неделя маркетинга</span></div><div class="fact"><b>27.10.2026</b><span>Креативный конкурс</span></div></div></div>
+    <div class="gallery" style="--ar:3/4;--c:4;--mc:2"><button class="shot" data-src="img/nm25.jpg" aria-label="Открыть изображение"><img src="img/nm25.jpg" width="1200" height="1600" loading="lazy" alt=""></button><button class="shot" data-src="img/nm25b.jpg" aria-label="Открыть изображение"><img src="img/nm25b.jpg" width="1200" height="1600" loading="lazy" alt=""></button><button class="shot" data-src="img/nm25inv.jpg" aria-label="Открыть изображение"><img src="img/nm25inv.jpg" width="1200" height="1600" loading="lazy" alt=""></button><button class="shot" data-src="img/nm25sp.jpg" aria-label="Открыть изображение"><img src="img/nm25sp.jpg" width="1200" height="1600" loading="lazy" alt=""></button><button class="shot" data-src="img/nminv4.jpg" aria-label="Открыть изображение"><img src="img/nminv4.jpg" width="1200" height="1600" loading="lazy" alt=""></button><button class="shot" data-src="img/nm25merch.jpg" aria-label="Открыть изображение"><img src="img/nm25merch.jpg" width="1200" height="1600" loading="lazy" alt=""></button><button class="shot" data-src="img/nm26.jpg" aria-label="Открыть изображение"><img src="img/nm26.jpg" width="1200" height="1600" loading="lazy" alt=""></button><button class="shot" data-src="img/nminv5.jpg" aria-label="Открыть изображение"><img src="img/nminv5.jpg" width="1200" height="1600" loading="lazy" alt=""></button></div>
+  </div>
+</article>
+<article class="proj reveal" id="offers" data-cat="strat">
+  <header class="ph">
+    <div class="pn mono">03</div>
+    <div class="pt">
+      <p class="mono meta"><span>Партнёрства · презентации</span><span>2026</span></p>
+      <h2>Коммерческие предложения и презентации кафедры</h2>
+      <p class="role">Структура, дизайн и вёрстка</p>
+    </div>
+  </header>
+  <div class="pb">
+    <div class="ptext"><p>Предложения о партнёрстве для ГК «Нева Милк», исследовательского холдинга РОМИР и агентства Magram MR. Программа повышения квалификации «Клиентоориентированная компания», продукт кафедры «SMM-щик по подписке» (ИИ готовит посты, человек согласует). Собственные презентации кафедры: программа «Маркетинг 360°» в Дубае, магистратура по маркетингу, отчёт о публикационной активности за 2026 год, презентация кафедры для школьников с кейс-заданиями.</p><div class="facts"><div class="fact"><b>12</b><span>презентаций для партнёров, клиентов и абитуриентов</span></div></div></div>
+    <div class="gallery" style="--ar:16/9;--c:3;--mc:1"><button class="shot" data-src="img/neva1.jpg" aria-label="Открыть изображение"><img src="img/neva1.jpg" width="1200" height="675" loading="lazy" alt=""></button><button class="shot" data-src="img/neva2.jpg" aria-label="Открыть изображение"><img src="img/neva2.jpg" width="1200" height="675" loading="lazy" alt=""></button><button class="shot" data-src="img/romir.jpg" aria-label="Открыть изображение"><img src="img/romir.jpg" width="1200" height="675" loading="lazy" alt=""></button><button class="shot" data-src="img/magram.jpg" aria-label="Открыть изображение"><img src="img/magram.jpg" width="1200" height="675" loading="lazy" alt=""></button><button class="shot" data-src="img/solntsev.jpg" aria-label="Открыть изображение"><img src="img/solntsev.jpg" width="1200" height="675" loading="lazy" alt=""></button><button class="shot" data-src="img/smm1.jpg" aria-label="Открыть изображение"><img src="img/smm1.jpg" width="1200" height="675" loading="lazy" alt=""></button><button class="shot" data-src="img/smm2.jpg" aria-label="Открыть изображение"><img src="img/smm2.jpg" width="1200" height="675" loading="lazy" alt=""></button><button class="shot" data-src="img/m360.jpg" aria-label="Открыть изображение"><img src="img/m360.jpg" width="1200" height="675" loading="lazy" alt=""></button><button class="shot" data-src="img/maga1.jpg" aria-label="Открыть изображение"><img src="img/maga1.jpg" width="1200" height="675" loading="lazy" alt=""></button><button class="shot" data-src="img/pub1.jpg" aria-label="Открыть изображение"><img src="img/pub1.jpg" width="1200" height="675" loading="lazy" alt=""></button><button class="shot" data-src="img/sch1.jpg" aria-label="Открыть изображение"><img src="img/sch1.jpg" width="1200" height="675" loading="lazy" alt=""></button><button class="shot" data-src="img/sch12.jpg" aria-label="Открыть изображение"><img src="img/sch12.jpg" width="1200" height="675" loading="lazy" alt=""></button></div>
+  </div>
+</article>
+<article class="proj reveal" id="dubai" data-cat="strat">
+  <header class="ph">
+    <div class="pn mono">04</div>
+    <div class="pt">
+      <p class="mono meta"><span>Международный конкурс</span><span>2026</span></p>
+      <h2>REU Global Gateway 2026</h2>
+      <p class="role">Дизайн и вёрстка конкурсной презентации</p>
+    </div>
+  </header>
+  <div class="pb">
+    <div class="ptext"><p>Конкурс для студентов 2–3 курсов РЭУ на практику в компаниях-партнёрах в Дубае. Конкурс повторяет реальный отбор в международную компанию: участник становится внешним консультантом и строит стратегию запуска образовательной платформы Dubai Future Campus на рынке России и СНГ. Четыре этапа: Academic Profile (успеваемость, характеристика, мотивационное письмо на английском, портфолио), Global Innovation Challenge (стратегический кейс), Executive Board Presentation (защита перед комиссией) и Executive Decision. Я сделал презентацию для студентов и методичку для членов комиссии с системой оценки.</p><div class="facts"><div class="fact"><b>4</b><span>этапа отбора</span></div><div class="fact"><b>2</b><span>победителя: «Маркетинг» и «Реклама и связи с общественностью»</span></div></div></div>
+    <div class="gallery" style="--ar:16/9;--c:3;--mc:1"><button class="shot" data-src="img/gg1.jpg" aria-label="Открыть изображение"><img src="img/gg1.jpg" width="1200" height="675" loading="lazy" alt=""></button><button class="shot" data-src="img/gg2.jpg" aria-label="Открыть изображение"><img src="img/gg2.jpg" width="1200" height="675" loading="lazy" alt=""></button><button class="shot" data-src="img/gg3.jpg" aria-label="Открыть изображение"><img src="img/gg3.jpg" width="1200" height="675" loading="lazy" alt=""></button><button class="shot" data-src="img/gg4.jpg" aria-label="Открыть изображение"><img src="img/gg4.jpg" width="1200" height="675" loading="lazy" alt=""></button><button class="shot" data-src="img/gg9.jpg" aria-label="Открыть изображение"><img src="img/gg9.jpg" width="1200" height="675" loading="lazy" alt=""></button><button class="shot" data-src="img/gg15.jpg" aria-label="Открыть изображение"><img src="img/gg15.jpg" width="1200" height="675" loading="lazy" alt=""></button></div>
+  </div>
+</article>
+<article class="proj reveal" id="nir" data-cat="strat">
+  <header class="ph">
+    <div class="pn mono">05</div>
+    <div class="pt">
+      <p class="mono meta"><span>Исследование · НИР</span><span>2026</span></p>
+      <h2>НИР для Группы Черкизово</h2>
+      <p class="role">Член коллектива исполнителей, лаборант-исследователь</p>
+    </div>
+  </header>
+  <div class="pb">
+    <div class="ptext"><p>Маркетинговое исследование «Изучение и сегментация потребителей мяса среди молодой ЦА» по договору кафедры. С коллегами по кафедре мы провели качественный и количественный этапы. Моя часть: сбор данных, документы проекта, секретарь совещания исполнителей, дизайн и оформление итогового отчёта и презентации по результатам обоих этапов.</p><div class="facts"><div class="fact"><b>2</b><span>этапа исследования</span></div><div class="fact"><b>1</b><span>итоговый отчёт и презентация</span></div></div></div>
+    <div class="gallery tiles" style="--ar:16/9;--c:2;--mc:1"><button class="shot" data-src="img/n_cherk.jpg" aria-label="Открыть изображение"><img src="img/n_cherk.jpg" width="1200" height="675" loading="lazy" alt=""></button><button class="shot" data-src="img/n_reu.jpg" aria-label="Открыть изображение"><img src="img/n_reu.jpg" width="1200" height="675" loading="lazy" alt=""></button><div class="tt"><span class="mono">Объект</span><b>Молодая аудитория. Категория мясной продукции</b></div><div class="tt inv"><span class="mono">Моя часть</span><b>Сбор данных · документы · итоговый отчёт и презентация</b></div></div><div class="nda"><span class="mono">NDA</span><p>Материалы исследования закрыты договором. Показываю свою роль и состав работ.</p></div>
+  </div>
+</article>
+<article class="proj reveal" id="print" data-cat="design">
+  <header class="ph">
+    <div class="pn mono">06</div>
+    <div class="pt">
+      <p class="mono meta"><span>Навигация · полиграфия</span><span>2026</span></p>
+      <h2>Стенды, плакаты и афиши кафедры</h2>
+      <p class="role">Дизайн, допечатная подготовка</p>
+    </div>
+  </header>
+  <div class="pb">
+    <div class="ptext"><p>Работы второй половины 2026 года: афиша международной конференции «Маркетинг в эпоху трансформаций» 26 ноября, гостевая лекция Альберта Суфиярова, стенд кафедры на этаже, плакаты бакалавриата и магистратуры, реклама программы ДПО «Свой бренд в fashion-индустрии». Рядом фотографии с мероприятий кафедры, для которых делались материалы.</p></div>
+    <div class="gallery" style="--ar:3/4;--c:5;--mc:2"><button class="shot" data-src="img/conf.jpg" aria-label="Открыть изображение"><img src="img/conf.jpg" width="1350" height="1600" loading="lazy" alt=""></button><button class="shot" data-src="img/ph_sem.jpg" aria-label="Открыть изображение"><img src="img/ph_sem.jpg" width="1200" height="1600" loading="lazy" alt=""></button><button class="shot" data-src="img/sufi.jpg" aria-label="Открыть изображение"><img src="img/sufi.jpg" width="1200" height="1600" loading="lazy" alt=""></button><button class="shot" data-src="img/ph_stud.jpg" aria-label="Открыть изображение"><img src="img/ph_stud.jpg" width="1200" height="1600" loading="lazy" alt=""></button><button class="shot" data-src="img/stand1.jpg" aria-label="Открыть изображение"><img src="img/stand1.jpg" width="1200" height="1600" loading="lazy" alt=""></button><button class="shot" data-src="img/ph_group.jpg" aria-label="Открыть изображение"><img src="img/ph_group.jpg" width="1200" height="1600" loading="lazy" alt=""></button><button class="shot" data-src="img/bm.jpg" aria-label="Открыть изображение"><img src="img/bm.jpg" width="1200" height="1600" loading="lazy" alt=""></button><button class="shot" data-src="img/ph_prof.jpg" aria-label="Открыть изображение"><img src="img/ph_prof.jpg" width="1200" height="1600" loading="lazy" alt=""></button><button class="shot" data-src="img/brand.jpg" aria-label="Открыть изображение"><img src="img/brand.jpg" width="1200" height="1600" loading="lazy" alt=""></button><button class="shot" data-src="img/ph_book.jpg" aria-label="Открыть изображение"><img src="img/ph_book.jpg" width="1200" height="1600" loading="lazy" alt=""></button></div>
+  </div>
+</article>
+<article class="proj reveal" id="xxii" data-cat="event">
+  <header class="ph">
+    <div class="pn mono">07</div>
+    <div class="pt">
+      <p class="mono meta"><span>Мероприятие</span><span>06.11.2026</span></p>
+      <h2>XXII · При свечах</h2>
+      <p class="role">Идея, программа, промо, гостевой сервис</p>
+    </div>
+  </header>
+  <div class="pb">
+    <div class="ptext"><p>Собственный вечер в Last Bar на Маросейке по 22-й главе «Мастера и Маргариты». Промо построено как роман с продолжением: с 19 по 25 октября вышли семь публикаций, каждая открывает новую главу вечера (свита, квартира № 50, «Восемь часов, девять появлений», полонез против джаза). Посты выходили в 20:22, а 22 октября в 22:22, как часть числового мотива XXII. Для каждого артиста я сделал отдельный артист-пакет, для гостей дресс-код в четырёх образах, баннер рассылки, правила входа и именные билеты.</p><div class="facts"><div class="fact"><b>8</b><span>артистов в лайнапе</span></div><div class="fact"><b>7</b><span>публикаций промо-серии</span></div><div class="fact"><b>4</b><span>образа дресс-кода</span></div></div></div>
+    <div class="gallery" style="--ar:4/5;--c:4;--mc:2"><button class="shot" data-src="img/x_chap.jpg" aria-label="Открыть изображение"><img src="img/x_chap.jpg" width="1000" height="1250" loading="lazy" alt=""></button><button class="shot" data-src="img/x_apt.jpg" aria-label="Открыть изображение"><img src="img/x_apt.jpg" width="1000" height="1250" loading="lazy" alt=""></button><button class="shot" data-src="img/x_ent.jpg" aria-label="Открыть изображение"><img src="img/x_ent.jpg" width="1000" height="1250" loading="lazy" alt=""></button><button class="shot" data-src="img/x_moves.jpg" aria-label="Открыть изображение"><img src="img/x_moves.jpg" width="1000" height="1250" loading="lazy" alt=""></button><button class="shot" data-src="img/x_nine.jpg" aria-label="Открыть изображение"><img src="img/x_nine.jpg" width="1000" height="1250" loading="lazy" alt=""></button><button class="shot" data-src="img/x_jazz.jpg" aria-label="Открыть изображение"><img src="img/x_jazz.jpg" width="1000" height="1250" loading="lazy" alt=""></button><button class="shot" data-src="img/x_pat.jpg" aria-label="Открыть изображение"><img src="img/x_pat.jpg" width="1000" height="1250" loading="lazy" alt=""></button><button class="shot" data-src="img/x_unw.jpg" aria-label="Открыть изображение"><img src="img/x_unw.jpg" width="1000" height="1250" loading="lazy" alt=""></button><button class="shot" data-src="img/x_d1.jpg" aria-label="Открыть изображение"><img src="img/x_d1.jpg" width="1000" height="1250" loading="lazy" alt=""></button><button class="shot" data-src="img/x_d2.jpg" aria-label="Открыть изображение"><img src="img/x_d2.jpg" width="1000" height="1250" loading="lazy" alt=""></button><button class="shot" data-src="img/x_d3.jpg" aria-label="Открыть изображение"><img src="img/x_d3.jpg" width="1000" height="1250" loading="lazy" alt=""></button><button class="shot" data-src="img/x_d4.jpg" aria-label="Открыть изображение"><img src="img/x_d4.jpg" width="1000" height="1250" loading="lazy" alt=""></button></div><div class="blk"><p class="mono sublab">Лайнап · 8 артистов · артист-пакеты</p><div class="gallery" style="--ar:4/5;--c:4;--mc:2"><button class="shot" data-src="img/a_bettergreg.jpg" aria-label="Открыть изображение"><img src="img/a_bettergreg.jpg" width="1000" height="1250" loading="lazy" alt=""></button><button class="shot" data-src="img/a_3001.jpg" aria-label="Открыть изображение"><img src="img/a_3001.jpg" width="1000" height="1250" loading="lazy" alt=""></button><button class="shot" data-src="img/a_moera.jpg" aria-label="Открыть изображение"><img src="img/a_moera.jpg" width="1000" height="1250" loading="lazy" alt=""></button><button class="shot" data-src="img/a_yuka.jpg" aria-label="Открыть изображение"><img src="img/a_yuka.jpg" width="1000" height="1250" loading="lazy" alt=""></button><button class="shot" data-src="img/a_pms.jpg" aria-label="Открыть изображение"><img src="img/a_pms.jpg" width="1000" height="1250" loading="lazy" alt=""></button><button class="shot" data-src="img/a_makabr.jpg" aria-label="Открыть изображение"><img src="img/a_makabr.jpg" width="1000" height="1250" loading="lazy" alt=""></button><button class="shot" data-src="img/a_matematika.jpg" aria-label="Открыть изображение"><img src="img/a_matematika.jpg" width="1000" height="1250" loading="lazy" alt=""></button><button class="shot" data-src="img/a_fishfetish.jpg" aria-label="Открыть изображение"><img src="img/a_fishfetish.jpg" width="1000" height="1250" loading="lazy" alt=""></button></div></div><div class="blk media"><p class="mono sublab">Медиа</p><p class="mnote">Вечер бесплатно разместили тусовочные паблики Москвы.</p><ul><li><b>tusanatuse · «куда идти | Москва, Питер»</b><span class="mono">Instagram*, 105 тыс. подписчиков</span><span>Подборка на выходные, 4 ноября</span></li><li><b>ВСПИСКАХ · Клубная Москва</b><span class="mono">Instagram*</span><span>Подборка афиш выходных, 6 ноября</span></li><li><b>Культура.Москва</b><span class="mono">Instagram*</span><span>Публикация о вечере, 5 ноября</span></li></ul></div>
+  </div>
+</article>
+<article class="proj reveal" id="yuka" data-cat="event">
+  <header class="ph">
+    <div class="pn mono">08</div>
+    <div class="pt">
+      <p class="mono meta"><span>Артист-проект</span><span>2022–2026</span></p>
+      <h2>YUKA³</h2>
+      <p class="role">Диджей, сайт артиста, визуальная упаковка</p>
+    </div>
+  </header>
+  <div class="pb">
+    <div class="ptext"><p>Собственный музыкальный проект. Резидент RENAISSANCE. На вечеринках RENAISSANCE × RNDM в RNDM Club играл в прайм-тайм рядом с крупными артистами: 5 июня 2026 года на полном зале, 14 августа сразу после Ковязина. Видео с сета выложил Telegram-канал !N DANCE WE TRUST. Лейбл и медиа hå выпустил мой микс «Naughty Baby» в серии hå mix. Сайт артиста с биографией, сетами, релизами и формой букинга, обложки миксов и пресс-кит делаю сам.</p><div class="facts"><div class="fact"><b>2</b><span>сета в RNDM Club в прайм-тайм</span></div><div class="fact"><b>8,6 тыс.</b><span>подписчиков у !N DANCE WE TRUST</span></div><div class="fact"><b>9</b><span>релизов и мэшапов</span></div></div><div class="links"><a class="ext" href="https://www.yukaincube.ru" target="_blank" rel="noopener">yukaincube.ru <span aria-hidden="true">↗</span></a><a class="ext" href="https://on.soundcloud.com/WuKmTUZtNn2gliYIJg" target="_blank" rel="noopener">Микс «Naughty Baby» на SoundCloud <span aria-hidden="true">↗</span></a><a class="ext" href="https://t.me/indancewetrust/10259" target="_blank" rel="noopener">Видео с сета <span aria-hidden="true">↗</span></a></div></div>
+    <div class="gallery" style="--ar:1/1;--c:4;--mc:2"><button class="shot" data-src="img/y_logo.jpg" aria-label="Открыть изображение"><img src="img/y_logo.jpg" width="1000" height="1000" loading="lazy" alt=""></button><button class="shot" data-src="img/y_heels.jpg" aria-label="Открыть изображение"><img src="img/y_heels.jpg" width="1000" height="1000" loading="lazy" alt=""></button><button class="shot" data-src="img/y_kozha.jpg" aria-label="Открыть изображение"><img src="img/y_kozha.jpg" width="1000" height="1000" loading="lazy" alt=""></button><button class="shot" data-src="img/y_fish.jpg" aria-label="Открыть изображение"><img src="img/y_fish.jpg" width="1000" height="1000" loading="lazy" alt=""></button><button class="shot" data-src="img/y_mtv.jpg" aria-label="Открыть изображение"><img src="img/y_mtv.jpg" width="1000" height="1000" loading="lazy" alt=""></button><button class="shot" data-src="img/y_shake.jpg" aria-label="Открыть изображение"><img src="img/y_shake.jpg" width="1000" height="1000" loading="lazy" alt=""></button><button class="shot" data-src="img/y_sad.jpg" aria-label="Открыть изображение"><img src="img/y_sad.jpg" width="1000" height="1000" loading="lazy" alt=""></button><button class="shot" data-src="img/y_yoga.jpg" aria-label="Открыть изображение"><img src="img/y_yoga.jpg" width="1000" height="1000" loading="lazy" alt=""></button></div><div class="blk media"><p class="mono sublab">Медиа</p><ul><li><b>hå · hå mix 003: YUKA³</b><span class="mono">SoundCloud</span><span>Микс «Naughty Baby»</span></li><li><b>!N DANCE WE TRUST</b><span class="mono">Telegram, 8,6 тыс. подписчиков</span><span>Видео с сета в RNDM, 550 просмотров</span></li></ul></div>
+  </div>
+</article>
+<article class="proj reveal" id="dex" data-cat="strat">
+  <header class="ph">
+    <div class="pn mono">09</div>
+    <div class="pt">
+      <p class="mono meta"><span>Учебный проект · бренд</span><span>2026</span></p>
+      <h2>DEX: экспозиция одной ночи</h2>
+      <p class="role">Исследование с одногруппниками, сайт</p>
+    </div>
+  </header>
+  <div class="pb">
+    <div class="ptext"><p>Разбор бренда ночного клуба DEX в четырёх частях: бриф, фирменный стиль, реклама и редакционная политика. Мы закодировали 126 публикаций канала @club_dex по 14 рубрикам, описали путь «канал → бот → сайт → билет» и шесть сегментов аудитории. Итог собран в интерактивный сайт.</p><div class="facts"><div class="fact"><b>4</b><span>части исследования</span></div><div class="fact"><b>126</b><span>публикаций разобрано</span></div><div class="fact"><b>14</b><span>рубрик</span></div></div><div class="links"><a class="ext" href="https://yurayurchenko2015-coder.github.io/dex-ekspoziciya/" target="_blank" rel="noopener">Открыть сайт проекта <span aria-hidden="true">↗</span></a></div></div>
+    <div class="gallery" style="--ar:16/9;--c:3;--mc:1"><button class="shot" data-src="img/d_cover.jpg" aria-label="Открыть изображение"><img src="img/d_cover.jpg" width="1467" height="825" loading="lazy" alt=""></button><button class="shot" data-src="img/d_logo.jpg" aria-label="Открыть изображение"><img src="img/d_logo.jpg" width="1467" height="825" loading="lazy" alt=""></button><button class="shot" data-src="img/d_posters.jpg" aria-label="Открыть изображение"><img src="img/d_posters.jpg" width="1467" height="825" loading="lazy" alt=""></button><button class="shot" data-src="img/d_tg.jpg" aria-label="Открыть изображение"><img src="img/d_tg.jpg" width="1467" height="825" loading="lazy" alt=""></button><button class="shot" data-src="img/d_rubr.jpg" aria-label="Открыть изображение"><img src="img/d_rubr.jpg" width="1467" height="825" loading="lazy" alt=""></button><button class="shot" data-src="img/d_plan.jpg" aria-label="Открыть изображение"><img src="img/d_plan.jpg" width="1467" height="825" loading="lazy" alt=""></button></div>
+  </div>
+</article>
+<article class="proj reveal" id="videos" data-cat="event">
+  <header class="ph">
+    <div class="pn mono">10</div>
+    <div class="pt">
+      <p class="mono meta"><span>Видео · YouTube</span><span>2025–2026</span></p>
+      <h2>Видеомиксы YUKA³</h2>
+      <p class="role">Диджей-сет, обложки и упаковка выпусков</p>
+    </div>
+  </header>
+  <div class="pb">
+    <div class="ptext"><p>DJ-миксы с видео на моём YouTube-канале. Каждый выпуск собран как отдельный проект: своя тема, название и обложка в одном стиле с логотипом YUKA³. Последний выпуск записан вдвоём с PMS.</p><div class="facts"><div class="fact"><b>4</b><span>видеомикса на YouTube</span></div><div class="fact"><b>309</b><span>просмотров у SADOVNIKI</span></div><div class="fact"><b>48–71</b><span>минут длится один выпуск</span></div></div><div class="links"><a class="ext" href="https://www.youtube.com/@yukaincube" target="_blank" rel="noopener">Канал на YouTube <span aria-hidden="true">↗</span></a></div></div>
+    <div class="gallery" style="--ar:16/9;--c:2;--mc:1"><a class="vid" href="https://www.youtube.com/watch?v=JsZ8FcFNWYY" target="_blank" rel="noopener"><span class="shot" style="cursor:pointer"><img src="img/v_yoga.jpg" loading="lazy" alt=""><span class="play" aria-hidden="true">▶</span></span><span class="vt"><b>PMS DOING YOGA FOR MORNING, YUKA³ — FOR LINE</b><span class="mono">1:00:37 · B2B с PMS</span></span></a><a class="vid" href="https://www.youtube.com/watch?v=saUldbQNzRM" target="_blank" rel="noopener"><span class="shot" style="cursor:pointer"><img src="img/v_sad.jpg" loading="lazy" alt=""><span class="play" aria-hidden="true">▶</span></span><span class="vt"><b>SADOVNIKI</b><span class="mono">1:11:16</span></span></a><a class="vid" href="https://www.youtube.com/watch?v=wHRJadqGJS4" target="_blank" rel="noopener"><span class="shot" style="cursor:pointer"><img src="img/v_mtv.jpg" loading="lazy" alt=""><span class="play" aria-hidden="true">▶</span></span><span class="vt"><b>MTV</b><span class="mono">1:10:52</span></span></a><a class="vid" href="https://www.youtube.com/watch?v=1v7UaEiAKQ0" target="_blank" rel="noopener"><span class="shot" style="cursor:pointer"><img src="img/v_kozha.jpg" loading="lazy" alt=""><span class="play" aria-hidden="true">▶</span></span><span class="vt"><b>KOZHA DA KOSTI</b><span class="mono">48:11</span></span></a></div>
+  </div>
+</article>
+<article class="proj reveal" id="logofolio" data-cat="design">
+  <header class="ph">
+    <div class="pn mono">11</div>
+    <div class="pt">
+      <p class="mono meta"><span>Логотипы · визитки</span><span>2023–2025</span></p>
+      <h2>Логофолио и визитки</h2>
+      <p class="role">Графический дизайн</p>
+    </div>
+  </header>
+  <div class="pb">
+    <div class="ptext"><p>Логотипы и фирменные носители для студий и брендов: WAXBAR, Savinkina Beauty, «МоиЭксперты», OPIUM, HOLDER и других. Один слайд на один проект.</p><div class="links"><a class="ext" href="https://www.behance.net/yurayurchenko1" target="_blank" rel="noopener">Архив на Behance <span aria-hidden="true">↗</span></a></div></div>
+    <div class="gallery" style="--ar:1.645/1;--c:3;--mc:1"><button class="shot" data-src="img/lf_waxbar.jpg" aria-label="Открыть изображение"><img src="img/lf_waxbar.jpg" width="1200" height="729" loading="lazy" alt=""></button><button class="shot" data-src="img/lf_savinkina.jpg" aria-label="Открыть изображение"><img src="img/lf_savinkina.jpg" width="1200" height="729" loading="lazy" alt=""></button><button class="shot" data-src="img/lf_me.jpg" aria-label="Открыть изображение"><img src="img/lf_me.jpg" width="1200" height="729" loading="lazy" alt=""></button><button class="shot" data-src="img/lf_opium.jpg" aria-label="Открыть изображение"><img src="img/lf_opium.jpg" width="1200" height="729" loading="lazy" alt=""></button><button class="shot" data-src="img/lf_holder.jpg" aria-label="Открыть изображение"><img src="img/lf_holder.jpg" width="1200" height="729" loading="lazy" alt=""></button><button class="shot" data-src="img/lf_oralo.jpg" aria-label="Открыть изображение"><img src="img/lf_oralo.jpg" width="1200" height="729" loading="lazy" alt=""></button><button class="shot" data-src="img/lf_chel.jpg" aria-label="Открыть изображение"><img src="img/lf_chel.jpg" width="1200" height="729" loading="lazy" alt=""></button><button class="shot" data-src="img/lf_ddy.jpg" aria-label="Открыть изображение"><img src="img/lf_ddy.jpg" width="1200" height="729" loading="lazy" alt=""></button><button class="shot" data-src="img/lf_fame.jpg" aria-label="Открыть изображение"><img src="img/lf_fame.jpg" width="1200" height="729" loading="lazy" alt=""></button><button class="shot" data-src="img/lf_inf.jpg" aria-label="Открыть изображение"><img src="img/lf_inf.jpg" width="1200" height="729" loading="lazy" alt=""></button><button class="shot" data-src="img/lf_00f.jpg" aria-label="Открыть изображение"><img src="img/lf_00f.jpg" width="1200" height="729" loading="lazy" alt=""></button><button class="shot" data-src="img/lf_mancine.jpg" aria-label="Открыть изображение"><img src="img/lf_mancine.jpg" width="1200" height="729" loading="lazy" alt=""></button></div>
+  </div>
+</article>
+</main>
+
+<footer id="contacts"><div class="wrap">
+ <p class="mono" style="color:#bdbdbd;margin:0 0 18px">Контакты</p>
+ <h2>Давайте<br>поговорим</h2>
+ <div class="contacts">
+  <div><span class="mono">Телефон</span><a href="tel:+79532210100">+7 953 221-01-00</a></div>
+  <div><span class="mono">Почта</span><a href="mailto:yuriyworking@yandex.ru">yuriyworking@yandex.ru</a></div>
+  <div><span class="mono">Telegram</span><a href="https://t.me/yukavich" target="_blank" rel="noopener">@yukavich</a></div>
+  <div><span class="mono">Сайт артиста</span><a href="https://www.yukaincube.ru" target="_blank" rel="noopener">yukaincube.ru</a></div>
+ </div>
+ <p class="mono" style="color:#8a8a8a;margin:48px 0 0">© 2026 Юрий Юрченко · Материалы кафедры показаны как примеры работ</p>
+ <p style="color:#8a8a8a;margin:10px 0 0;font-size:12px">*Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой в РФ.</p>
+</div></footer>
+
+<div class="lb" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+ <img alt="">
+ <button class="x" aria-label="Закрыть">✕</button>
+ <button class="pv" aria-label="Предыдущее">←</button>
+ <button class="nx" aria-label="Следующее">→</button>
+ <span class="cnt mono"></span>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+// reveal
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .08});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+// count-up
+function count(el) {
+  const n = +el.dataset.n; if (reduce.matches) { el.textContent = n; return; }
+  let t0 = null; const d = 1100;
+  const step = t => { t0 ??= t; const k = Math.min(1, (t - t0) / d); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { count(e.target); io2.unobserve(e.target); } }));
+document.querySelectorAll('[data-n]').forEach(el => io2.observe(el));
+// filters
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+  document.querySelectorAll('.chip').forEach(x => { x.classList.toggle('on', x === c); x.setAttribute('aria-pressed', x === c); });
+  const f = c.dataset.f;
+  document.querySelectorAll('.proj').forEach(p => { p.hidden = !(f === 'all' || p.dataset.cat === f); if (!p.hidden) p.classList.add('in'); });
+}));
+// lightbox
+const lb = document.querySelector('.lb'), lbi = lb.querySelector('img'), cnt = lb.querySelector('.cnt');
+let list = [], i = 0, last = null;
+function show() { lbi.src = list[i]; cnt.textContent = (i + 1) + ' / ' + list.length; }
+document.querySelectorAll('button.shot').forEach(s => s.addEventListener('click', () => {
+  list = [...s.closest('.gallery').querySelectorAll('button.shot')].map(x => x.dataset.src);
+  i = list.indexOf(s.dataset.src); last = s; show(); lb.classList.add('open'); lb.querySelector('.x').focus();
+}));
+function close() { lb.classList.remove('open'); last && last.focus(); }
+lb.querySelector('.x').onclick = close;
+lb.querySelector('.pv').onclick = () => { i = (i - 1 + list.length) % list.length; show(); };
+lb.querySelector('.nx').onclick = () => { i = (i + 1) % list.length; show(); };
+lb.addEventListener('click', e => { if (e.target === lb) close(); });
+lb.addEventListener('keydown', e => {
+  if (e.key === 'Escape') close();
+  if (e.key === 'ArrowLeft') lb.querySelector('.pv').click();
+  if (e.key === 'ArrowRight') lb.querySelector('.nx').click();
+});
+</script>
+</body>
+</html>
