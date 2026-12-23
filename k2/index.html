@@ -54,13 +54,13 @@ section{position:relative}
 .top{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;gap:26px;padding:14px max(4vw,16px);transition:background .4s,color .4s}
 .top.solid{background:linear-gradient(rgba(4,9,11,.97),rgba(4,9,11,.9) 74%,transparent)}
 .top .lg{height:38px;width:auto}
-.top .lg.v{margin-left:-8px}.top .who{font-size:15px;line-height:1.25;color:#d9dfdc}.top .who b{display:block;font-weight:600;color:var(--cr)}
-.top nav{margin-left:auto;display:flex;gap:26px;font-size:15px}.top nav a{text-decoration:none;color:#c4cdca;padding:10px 0}.top nav a:hover{color:#fff}
+.top .lg.v{margin-left:-8px}.top .who{white-space:nowrap;font-size:15px;line-height:1.25;color:#d9dfdc}.top .who b{display:block;font-weight:600;color:var(--cr)}
+.top nav{white-space:nowrap;margin-left:auto;display:flex;gap:26px;font-size:15px}.top nav a{text-decoration:none;color:#c4cdca;padding:10px 0}.top nav a:hover{color:#fff}
 .snd{min-height:44px;padding:0 18px;border-radius:40px;border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer;font-size:14px;font-weight:600}
 .snd[aria-pressed=true]{background:var(--cu2);color:#1a0f0b}
 .prog{display:grid;grid-template-columns:repeat(4,7px);gap:2px}.prog i{width:7px;height:7px;background:rgba(240,195,166,.17);transition:background .4s}.prog i.on{background:var(--cu2)}.prog.full i{background:var(--ac)}.top.onlight .prog:not(.full) i.on{background:#15100c}.top.onlight .prog:not(.full) i{background:rgba(21,16,12,.18)}.top.onlight .snd{border-color:#15100c}
 .top.onlight{background:linear-gradient(var(--canvas) 78%,transparent);color:var(--ink)}.top.onlight .who,.top.onlight .who b,.top.onlight nav a{color:var(--ink)}.top.onlight .lg.l{display:none}.top:not(.onlight) .lg.d{display:none}
-@media(max-width:1000px){.top nav{display:none}.top .snd{margin-left:auto}}
+@media(max-width:1380px){.top nav{display:none}.top .snd{margin-left:auto}}
 @media(max-width:620px){.top{gap:12px}.top .lg{height:26px}.top .who{display:none}.top .lg.v{margin-left:0}.snd{padding:0 14px;font-size:13px}}
 
 /* первый экран */
@@ -68,7 +68,7 @@ section{position:relative}
 .hs{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(ellipse 60% 60% at 74% 44%,rgba(43,111,115,.42),transparent 70%),radial-gradient(ellipse 50% 60% at 12% 110%,rgba(201,152,128,.24),transparent 70%),linear-gradient(#081418,#060d10 60%,#04090b)}
 #gl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 .hc{position:absolute;left:max(5vw,18px);bottom:max(6vh,34px);width:min(620px,47vw);z-index:2;pointer-events:none}.hc a{pointer-events:auto}
-.k2{font:500 clamp(190px,29vw,470px)/.7 Corm,serif;letter-spacing:-.05em;background:linear-gradient(180deg,#fff6ec 20%,#cf9b80 105%);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;padding:.03em .07em .1em 0;margin-left:-.03em;position:relative}
+.k2{font:500 min(clamp(190px,29vw,470px),46vh)/.7 Corm,serif;letter-spacing:-.05em;background:linear-gradient(180deg,#fff6ec 20%,#cf9b80 105%);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;padding:.03em .07em .1em 0;margin-left:-.03em;position:relative}
 .k2 .sq2{display:inline-block;width:.33em;height:.33em;vertical-align:top;margin:-.015em 0 0 .035em;overflow:visible}
 .sq2 .lo{animation:lo 5s ease-in-out infinite alternate;animation-delay:var(--d)}@keyframes lo{to{transform:translate(var(--dx),var(--dy)) rotate(var(--a))}}
 .hc .t{font:500 clamp(34px,3.9vw,64px)/1 Corm,serif;margin:.1em 0 .42em}
@@ -199,7 +199,7 @@ dialog::backdrop{background:rgba(3,7,9,.975)}
 <header class="top" id="top">
   <img class="lg l" data-a="img/logo_l.png" alt="120 лет РЭУ им. Г. В. Плеханова"><img class="lg d" data-a="img/logo_d.png" alt="120 лет РЭУ им. Г. В. Плеханова">
   <img class="lg l v" data-a="img/vs_l.png" alt="Высшая школа креативных индустрий"><img class="lg d v" data-a="img/vs_d.png" alt="Высшая школа креативных индустрий">
-  <div class="who"><b>Университет талантливых людей</b><i style="font-style:normal">Высшая школа креативных индустрий</i></div>
+  <div class="who"><b>Университет талантливых людей</b><i style="font-style:normal">Высшая школа креативных индустрий (факультет)</i></div>
   <nav aria-label="Разделы"><a href="#b1">Птушко</a><a href="#b2">Садко</a><a href="#hang">Работы</a><a href="#b4">Создать арт</a><a href="#authors">Авторы</a></nav>
   <button class="snd" id="snd" aria-pressed="false">Гусли</button>
   <div class="prog" id="prog" aria-hidden="true"></div>
@@ -300,7 +300,7 @@ dialog::backdrop{background:rgba(3,7,9,.975)}
     <div class="n">Юрий Юрченко<span>Креативный директор, разработка</span></div>
   </div>
   <div class="cr" id="cr"></div>
-  <div class="end"><img data-a="img/logo_d.png" alt="120 лет РЭУ"><img data-a="img/vs_d.png" alt="Высшая школа креативных индустрий"><div><b>Университет талантливых людей</b><br>Высшая школа креативных индустрий РЭУ им. Г. В. Плеханова</div><a class="btn up2" href="#hero">Войти ещё раз</a></div>
+  <div class="end"><img data-a="img/logo_d.png" alt="120 лет РЭУ"><img data-a="img/vs_d.png" alt="Высшая школа креативных индустрий"><div><b>Университет талантливых людей</b><br>Высшая школа креативных индустрий (факультет), РЭУ им. Г. В. Плеханова</div><a class="btn up2" href="#hero">Войти ещё раз</a></div>
 </div></footer>
 
 <dialog id="lb" aria-label="Работа крупно"><div class="lbx"><img class="i" id="li" alt=""><div><div id="lf" style="color:var(--cu2)"></div><h3 id="lt"></h3><div id="la" style="font-weight:600"></div><p id="ld"></p><div class="acts"><button class="btn" id="lp">Назад</button><button class="btn" id="ln">Дальше</button><a class="btn" id="lw" target="_blank" rel="noopener">Найти фильм</a><button class="btn p" id="lc">Закрыть</button></div></div></div></dialog>
@@ -511,7 +511,7 @@ const dsrc=()=>$('#srcs').innerHTML=SRC.map(([k,t])=>`<button aria-pressed="${S.
 $('#srcs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.src=b.dataset.k;dsrc();make()};
 $('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image;i.onload=()=>{const m=Math.min(1,1600/Math.max(i.naturalWidth,i.naturalHeight)),[c,x]=cnv(i.naturalWidth*m|0,i.naturalHeight*m|0);x.drawImage(i,0,0,c.width,c.height);S.img=c;S.src='own';dsrc();make();URL.revokeObjectURL(i.src)};i.onerror=()=>toast('Этот файл не открылся. Подойдёт JPG или PNG');i.src=URL.createObjectURL(f)};
 $('#kk').oninput=later;$('#url').oninput=()=>{clearTimeout(db1);db1=setTimeout(make,450)};
-function poster(){const[c,x]=cnv(1600,2133);x.fillStyle='#0a0f11';x.fillRect(0,0,1600,2133);x.fillStyle='#f6e9dc';x.textBaseline='alphabetic';x.font='500 250px Corm';x.fillText('К',96,300);const w=x.measureText('К').width;drawSq2(x,104+w,118,92);x.fillStyle='#f6e9dc';x.font='500 66px Corm';x.fillText('Креатив в квадрате',400,190);x.font='400 34px Man';x.fillStyle='#c99880';x.fillText('Галерея QR-арта, посвящённая Александру Птушко',402,250);x.drawImage(ac2,96,356,1408,1408);x.fillStyle='#f6e9dc';x.font='500 58px Corm';x.fillText($('#nm').value.trim()||'Ваш QR-арт',96,1880);x.font='400 34px Man';x.fillStyle='#c99880';x.fillText('Университет талантливых людей',96,1950);x.fillText('Высшая школа креативных индустрий',96,2000);const l=$('.lg.l');if(l.naturalWidth)x.drawImage(l,1504-92*l.naturalWidth/l.naturalHeight,1925,92*l.naturalWidth/l.naturalHeight,92);const v=$('.lg.l.v');if(v.naturalWidth)x.drawImage(v,1504-92*l.naturalWidth/l.naturalHeight-40-92*v.naturalWidth/v.naturalHeight,1925,92*v.naturalWidth/v.naturalHeight,92);return c}
+function poster(){const[c,x]=cnv(1600,2133);x.fillStyle='#0a0f11';x.fillRect(0,0,1600,2133);x.fillStyle='#f6e9dc';x.textBaseline='alphabetic';x.font='500 250px Corm';x.fillText('К',96,300);const w=x.measureText('К').width;drawSq2(x,104+w,118,92);x.fillStyle='#f6e9dc';x.font='500 66px Corm';x.fillText('Креатив в квадрате',400,190);x.font='400 34px Man';x.fillStyle='#c99880';x.fillText('Галерея QR-арта, посвящённая Александру Птушко',402,250);x.drawImage(ac2,96,356,1408,1408);x.fillStyle='#f6e9dc';x.font='500 58px Corm';x.fillText($('#nm').value.trim()||'Ваш QR-арт',96,1880);x.font='400 34px Man';x.fillStyle='#c99880';x.font='400 28px Man';x.fillText('Университет талантливых людей',96,1956);x.fillText('Высшая школа креативных индустрий (факультет)',96,2000);const l=$('.lg.l');if(l.naturalWidth)x.drawImage(l,1504-92*l.naturalWidth/l.naturalHeight,1925,92*l.naturalWidth/l.naturalHeight,92);const v=$('.lg.l.v');if(v.naturalWidth)x.drawImage(v,1504-92*l.naturalWidth/l.naturalHeight-40-92*v.naturalWidth/v.naturalHeight,1925,92*v.naturalWidth/v.naturalHeight,92);return c}
 $('#save').onclick=async()=>{await document.fonts.ready;const b=await new Promise(r=>poster().toBlob(r,'image/png')),name='k2-qr-art.png';if(dl){try{await dl.save({filename:name,data:b});toast('Плакат сохранён')}catch(e){}return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();toast('Плакат 1600 × 2133 готов')};
 /* игра */
 let G=null;function endGame(){G=null;$('#tiles').classList.remove('on');$('#play').textContent='Сыграть: собери квадрат'}
