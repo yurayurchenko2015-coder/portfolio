@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>К² Креатив в квадрате</title>
+<meta name="claude:search" content="Иммерсивный лендинг онлайн-галереи студенческого QR-арта, посвящённой режиссёру Александру Птушко, к 120-летию РЭУ им. Плеханова. Посетитель входит через чёрный квадрат, крутит портреты и фильмы на изогнутых стенах, проходит туннель с работами, голосует и создаёт свой сканируемый QR-арт. Тёмная медная гамма с алым акцентом.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>/* VOICE: дорогая тихая темнота первых шести макетов, внутри неё яркие названия и один материал: чёрный модуль с медью
+   IDEA: вся выставка живёт внутри чёрного квадрата. Зритель входит в него на первом экране и выходит обратно в подвале
+   PICTURE: куб из модулей, который рассыпается и собирается работами студентов
+   COLOUR, TYPE: чёрно-зелёная глубина, медь, сливочный холст. Cormorant, Manrope, Unbounded
+   LAYOUT: по листу преподавателя. Первый экран K², затем 1 Птушко, 2 Садко, 3 Выставка в выставке, 4 Иммерсия, подвал */
+@font-face{font-family:Corm;src:url(fonts/cormorant-garamond-cyrillic-500-normal.woff2);font-weight:500;unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Corm;src:url(fonts/cormorant-garamond-latin-500-normal.woff2);font-weight:500;unicode-range:U+0000-03FF,U+2000-2115,U+2117-22FF}
+@font-face{font-family:Corm;src:url(fonts/cormorant-garamond-cyrillic-500-italic.woff2);font-weight:500;font-style:italic;unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Corm;src:url(fonts/cormorant-garamond-latin-500-italic.woff2);font-weight:500;font-style:italic;unicode-range:U+0000-03FF,U+2000-2115,U+2117-22FF}
+@font-face{font-family:Man;src:url(fonts/manrope-cyrillic-400-normal.woff2);font-weight:400;unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Man;src:url(fonts/manrope-latin-400-normal.woff2);font-weight:400;unicode-range:U+0000-03FF,U+2000-2115,U+2117-22FF}
+@font-face{font-family:Man;src:url(fonts/manrope-cyrillic-600-normal.woff2);font-weight:600;unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Man;src:url(fonts/manrope-latin-600-normal.woff2);font-weight:600;unicode-range:U+0000-03FF,U+2000-2115,U+2117-22FF}
+@font-face{font-family:Unb;src:url(fonts/unbounded-cyrillic-400-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:Unb;src:url(fonts/unbounded-latin-400-normal.woff2);unicode-range:U+0000-03FF,U+2000-22FF}
+:root{color-scheme:dark;--bg:#060d10;--bg2:#0a171b;--cu:#c99880;--cu2:#f0c3a6;--cr:#f6e9dc;--mut:#a3b0ae;--line:rgba(201,152,128,.3);--ac:#dda488;--canvas:#efe5d6;--ink:#15100c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--cr);font:17px/1.6 Man,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.serif{font-family:Corm,Georgia,serif;font-weight:500}
+h2{font-size:clamp(56px,10.4vw,176px);line-height:.86;letter-spacing:-.025em;text-wrap:balance;background:linear-gradient(180deg,#fff4e8 25%,#d39f85 118%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.12em}
+h2 i{color:transparent}
+h3{font-size:clamp(28px,3vw,42px);line-height:1.05}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:5px;text-decoration-color:var(--cu)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cu2);outline-offset:4px}
+section{position:relative}
+.wrap{width:min(1320px,100% - 2*max(5vw,18px));margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 28px;border-radius:60px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--cr);font:600 16px Man,sans-serif;cursor:pointer;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.08)}
+.btn.p{border:0;background:linear-gradient(135deg,#ffdcc4,#c99880 62%,#9c6c58);color:#1a0f0b;box-shadow:0 0 60px rgba(231,185,156,.32),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.num{font:400 14px Unb,sans-serif;color:var(--cu2);display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.num::before{content:"";width:16px;height:16px;background:var(--ac)}
+.lead{font-size:clamp(18px,1.5vw,22px);line-height:1.55;color:#ccd6d3;max-width:34em}
+.depth{background:radial-gradient(ellipse 60% 44% at 78% 22%,rgba(43,111,115,.36),transparent 70%),radial-gradient(ellipse 50% 40% at 8% 92%,rgba(201,152,128,.17),transparent 70%),var(--bg)}
+.fade{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}.fade.in{opacity:1;transform:none}
+
+/* вход через чёрный квадрат */
+#intro{position:fixed;inset:0;z-index:100;background:var(--canvas);display:grid;place-items:center;overflow:hidden;cursor:pointer}
+#intro .sq{width:min(46vh,62vw);aspect-ratio:1;background:#0b0c0c;box-shadow:0 0 0 1px rgba(0,0,0,.2);position:relative;overflow:hidden}
+#intro .sq svg{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+#intro p{position:absolute;bottom:7vh;color:var(--ink);font:500 italic 24px Corm,serif}
+#intro.go .sq{transition:transform 1.5s cubic-bezier(.75,0,.2,1);transform:scale(9)}
+#intro.go p{opacity:0;transition:opacity .3s}
+#intro.off{opacity:0;transition:opacity .6s;pointer-events:none}
+
+/* шапка */
+.top{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;gap:26px;padding:14px max(4vw,16px);transition:background .4s,color .4s}
+.top.solid{background:linear-gradient(rgba(4,9,11,.97),rgba(4,9,11,.9) 74%,transparent)}
+.top .lg{height:38px;width:auto}
+.top .lg.v{margin-left:-8px}.top .who{font-size:15px;line-height:1.25;color:#d9dfdc}.top .who b{display:block;font-weight:600;color:var(--cr)}
+.top nav{margin-left:auto;display:flex;gap:26px;font-size:15px}.top nav a{text-decoration:none;color:#c4cdca;padding:10px 0}.top nav a:hover{color:#fff}
+.snd{min-height:44px;padding:0 18px;border-radius:40px;border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer;font-size:14px;font-weight:600}
+.snd[aria-pressed=true]{background:var(--cu2);color:#1a0f0b}
+.prog{display:grid;grid-template-columns:repeat(4,7px);gap:2px}.prog i{width:7px;height:7px;background:rgba(240,195,166,.17);transition:background .4s}.prog i.on{background:var(--cu2)}.prog.full i{background:var(--ac)}.top.onlight .prog:not(.full) i.on{background:#15100c}.top.onlight .prog:not(.full) i{background:rgba(21,16,12,.18)}.top.onlight .snd{border-color:#15100c}
+.top.onlight{background:linear-gradient(var(--canvas) 78%,transparent);color:var(--ink)}.top.onlight .who,.top.onlight .who b,.top.onlight nav a{color:var(--ink)}.top.onlight .lg.l{display:none}.top:not(.onlight) .lg.d{display:none}
+@media(max-width:1000px){.top nav{display:none}.top .snd{margin-left:auto}}
+@media(max-width:620px){.top{gap:12px}.top .lg{height:26px}.top .who{display:none}.top .lg.v{margin-left:0}.snd{padding:0 14px;font-size:13px}}
+
+/* первый экран */
+#hero{height:170svh}
+.hs{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(ellipse 60% 60% at 74% 44%,rgba(43,111,115,.42),transparent 70%),radial-gradient(ellipse 50% 60% at 12% 110%,rgba(201,152,128,.24),transparent 70%),linear-gradient(#081418,#060d10 60%,#04090b)}
+#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.hc{position:absolute;left:max(5vw,18px);bottom:max(6vh,34px);width:min(620px,47vw);z-index:2;pointer-events:none}.hc a{pointer-events:auto}
+.k2{font:500 clamp(190px,29vw,470px)/.7 Corm,serif;letter-spacing:-.05em;background:linear-gradient(180deg,#fff6ec 20%,#cf9b80 105%);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;padding:.03em .07em .1em 0;margin-left:-.03em;position:relative}
+.k2 .sq2{display:inline-block;width:.33em;height:.33em;vertical-align:top;margin:-.015em 0 0 .035em;overflow:visible}
+.sq2 .lo{animation:lo 5s ease-in-out infinite alternate;animation-delay:var(--d)}@keyframes lo{to{transform:translate(var(--dx),var(--dy)) rotate(var(--a))}}
+.hc .t{font:500 clamp(34px,3.9vw,64px)/1 Corm,serif;margin:.1em 0 .42em}
+.hc .d{font-size:clamp(16px,1.25vw,19px);line-height:1.5;color:#cfd8d5;max-width:31em}
+.hc .a{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.eqn{position:absolute;right:max(5vw,18px);bottom:max(6vh,34px);text-align:right;font:500 italic clamp(20px,1.8vw,28px)/1.25 Corm,serif;color:var(--cu2);z-index:2;pointer-events:none}
+@media(max-width:860px){.hc{width:auto;right:18px;bottom:26px}.k2{font-size:37vw}.eqn{display:none}.hc .a .btn{flex:1 1 100%;min-height:52px}.hc .a{margin-top:18px}}
+
+/* 1 Птушко */
+#b1{padding:16vh 0 10vh}
+.bust{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:center;margin-top:4vh}
+.ped{position:relative}.ped canvas{width:100%;height:min(74vh,720px);display:block;cursor:grab;touch-action:pan-y}
+.plinth{position:relative;margin:-12.5vh auto 0;width:min(74%,440px);z-index:1}
+.plinth::before{content:"";display:block;height:20px;margin:0 -16px;background:linear-gradient(90deg,#8d6452,#f2cbb0 45%,#7a5445)}
+.plinth div{background:linear-gradient(90deg,#17100d,#4c3329 45%,#130d0a);padding:26px 20px 30px;text-align:center}
+.plinth b{display:block;font:500 clamp(28px,2.6vw,40px)/1 Corm,serif}.plinth span{color:var(--cu2);font-size:16px}
+.txt p+p{margin-top:18px}
+.flag{display:grid;grid-template-columns:132px 1fr;gap:22px;align-items:center;margin-top:40px;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.flag img{width:132px;aspect-ratio:1/1.03;object-fit:cover;transition:transform .5s;box-shadow:0 20px 50px rgba(0,0,0,.6)}.flag:hover img{transform:rotate(-3deg) scale(1.05)}
+.flag small{display:block;color:var(--cu2);font-size:15px}.flag strong{font:500 28px/1.1 Corm,serif;display:block;margin:4px 0}.flag span{color:var(--mut);font-size:15px}
+@media(max-width:860px){.bust{grid-template-columns:1fr}.ped canvas{height:112vw}.plinth{margin-top:-58px}.arc{margin-top:6vh}#arc1{--ah:118vw!important}#arc2{--ah:74vw!important}}
+
+/* изогнутая стена */
+.arc{position:relative;margin-top:9vh;height:var(--ah);perspective:1500px;perspective-origin:50% 46%;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.arc.drag{cursor:grabbing}
+.arc .ring{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.arc .pn{position:absolute;padding:0;border:0;background:#0a1114;cursor:pointer;backface-visibility:hidden;transform-origin:center;overflow:hidden;box-shadow:0 0 0 1px rgba(244,228,214,.12),0 40px 90px rgba(0,0,0,.6)}
+.arc .pn img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.arc .pn::after{content:"";position:absolute;inset:0;background:#04090b;opacity:var(--sh,0);pointer-events:none}
+.arc .pn.on{box-shadow:0 0 0 2px var(--cu2),0 0 110px rgba(231,185,156,.36)}
+.cap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(18px,3vw,48px);align-items:center;margin-top:26px;min-height:124px}
+.cap .y{font:500 clamp(58px,7vw,112px)/.8 Corm,serif;color:var(--cu2)}
+.cap h3{margin-bottom:6px}.cap p{color:#c1ccc9;max-width:40em}
+.nv{display:flex;gap:10px}.nv button{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font-size:20px}.nv button:hover{background:var(--cu2);color:#1a0f0b}
+@media(max-width:720px){.cap{grid-template-columns:1fr auto}.cap .m{grid-column:1/-1;grid-row:2}}
+
+/* 2 Садко */
+#b2{padding:14vh 0 10vh;background:radial-gradient(ellipse 80% 40% at 50% 34%,rgba(43,111,115,.5),transparent 70%),linear-gradient(var(--bg),#04161a 40%,var(--bg))}
+.dive{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:clamp(24px,4vw,72px);align-items:center;margin-top:5vh}
+.lens{position:relative;aspect-ratio:1;overflow:hidden;cursor:crosshair;box-shadow:0 0 120px rgba(43,111,115,.5);touch-action:pan-y;--x:62%;--y:52%;--r:17%}
+.lens img{position:absolute;inset:0;width:100%;height:100%}
+.lens .cd{-webkit-mask-image:radial-gradient(circle at var(--x) var(--y),#000 calc(var(--r) - .6%),transparent var(--r));mask-image:radial-gradient(circle at var(--x) var(--y),#000 calc(var(--r) - .6%),transparent var(--r))}
+.lens .rg{position:absolute;left:var(--x);top:var(--y);width:calc(var(--r)*2);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 2px rgba(255,214,186,.9),0 0 60px 8px rgba(240,195,166,.5);pointer-events:none}
+.dive .btn{margin-top:28px}
+.path{list-style:none;padding:0;margin:30px 0 0;counter-reset:p}.path li{padding:16px 0;border-top:1px solid var(--line);color:#c6d1ce}.path b{display:block;font:500 27px/1.1 Corm,serif;color:var(--cr)}
+.sub{margin-top:15vh}
+@media(max-width:860px){.dive{grid-template-columns:1fr}.lens{margin-inline:-18px}}
+
+/* 3 Выставка в выставке */
+#b3{height:900svh}
+.tun{position:sticky;top:0;height:100svh;overflow:hidden;perspective:900px;perspective-origin:50% 50%;background:radial-gradient(circle at 50% 50%,rgba(240,195,166,.2),transparent 38%),#04090b}
+.tun .w{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.fr{position:absolute;left:50%;top:50%;width:150vmax;height:104vmax;margin:-52vmax 0 0 -75vmax;border:3px solid var(--cu);will-change:transform,opacity}
+.fr:nth-child(4n+1){border-color:var(--cr)}
+.wk{position:absolute;left:50%;top:50%;padding:0;border:0;background:none;cursor:pointer;text-align:left;will-change:transform,opacity}
+.wk .pic{position:relative;box-shadow:0 0 0 12px #0b0c0c,0 0 0 13px var(--cu),0 40px 120px rgba(0,0,0,.8)}
+.wk img{width:100%;display:block}.wk .c{position:absolute;inset:0;height:100%;opacity:var(--c,0)}
+.wk .lb{margin-top:26px;width:max(100%,280px)}.wk .lb b{display:block;font:500 30px/1.05 Corm,serif}.wk .lb span{color:var(--cu2);font-size:16px}
+.th{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;z-index:3;padding:0 18px}
+.th>*{max-width:calc(100vw - 36px)}.th p{margin:14px auto 0;color:#d6dedb;max-width:min(30em,calc(100vw - 36px))}
+.tc{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);font:400 14px Unb;color:var(--cu2);z-index:4}
+#hang{padding:12vh 0 8vh}
+.flt{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.chip{min-height:46px;padding:0 20px;border-radius:40px;border:1px solid var(--line);background:none;cursor:pointer;font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--cr);color:#15100c;border-color:var(--cr)}
+.fl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,44px);margin-top:46px;align-items:end}
+.rest{columns:4 230px;column-gap:clamp(18px,2.2vw,34px);margin-top:26px}
+.it{break-inside:avoid;margin:0 0 40px}
+.it .ph{position:relative;display:block;width:100%;padding:0;border:0;background:#000;cursor:zoom-in;overflow:hidden}
+.it .ph .c{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}.it:hover .c,.it .ph:focus-visible .c,.fl3 .ph .c{opacity:1!important}
+.it .ph img{width:100%}
+.it h3{font-size:27px;margin-top:16px}.fl3 .it h3{font-size:36px}
+.it p{color:var(--mut);font-size:15px;line-height:1.45;margin-top:4px}
+.it .r{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:15px}
+.hrt{min-height:44px;border:0;background:none;cursor:pointer;color:var(--cu2);font-weight:600;display:inline-flex;align-items:center;gap:8px;padding:0}.hrt i{width:16px;height:16px;border:2px solid var(--ac);display:block;transition:background .2s}.hrt[aria-pressed=true] i{background:var(--ac)}
+@media(max-width:860px){.fl3{grid-template-columns:1fr}.rest{columns:2 140px}.rest .it h3{font-size:22px}}
+
+/* 4 Иммерсия */
+#b4{padding:14vh 0 14vh}
+.mk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:clamp(26px,5vw,84px);margin-top:6vh;align-items:start}
+.easel{position:sticky;top:92px}
+.easel .box{position:relative;aspect-ratio:1;box-shadow:0 0 0 14px #0b0c0c,0 0 0 15px var(--cu),0 50px 140px rgba(0,0,0,.7);margin:15px}
+.easel canvas{width:100%;height:100%;display:block}
+.tiles{position:absolute;inset:0;display:none;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:3px;background:#0b0c0c}
+.tiles.on{display:grid}.tiles button{border:0;padding:0;cursor:pointer;background-size:300% 300%;transition:transform .2s,box-shadow .2s}.tiles button.sel{transform:scale(.93);box-shadow:0 0 0 4px var(--ac)}
+.stat{display:flex;align-items:center;gap:12px;margin-top:26px;font-weight:600;min-height:28px}.stat i{width:16px;height:16px;background:#666;flex:none}.stat.ok i{background:#5fd08a}.stat.no i{background:#d9694f}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.ctl>div,.ctl>label{display:block;padding:20px 0;border-top:1px solid var(--line)}
+.ctl h3{font-size:27px;margin-bottom:14px}
+.srcs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.srcs button{padding:0;border:0;background:none;cursor:pointer;font-size:14px;color:var(--mut)}.srcs img{aspect-ratio:1;object-fit:cover;width:100%;margin-bottom:6px}
+.srcs button[aria-pressed=true] img{box-shadow:0 0 0 3px var(--ac)}.srcs button[aria-pressed=true]{color:#fff}
+.up{margin-top:16px;width:100%}
+.ops{display:flex;gap:10px;flex-wrap:wrap}
+input[type=text]{width:100%;min-height:52px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--cr);font:16px Man;padding:0 16px;border-radius:0}
+input[type=range]{width:100%;height:44px;accent-color:var(--ac)}
+.rl{display:flex;justify-content:space-between;color:var(--mut);font-size:15px}
+@media(max-width:860px){.mk{grid-template-columns:1fr}.easel{position:static}}
+
+/* выход из квадрата */
+#fin{height:260svh;background:var(--canvas)}
+.fs{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--canvas)}
+.fs .bk{position:absolute;inset:0;background:#0b0c0c;display:grid;place-items:center}
+.fs .bk h2{position:absolute;text-align:center;font-size:clamp(46px,8vw,130px)}
+.fs .bk img{position:absolute;opacity:0}
+.fs p{position:absolute;left:0;right:0;bottom:5vh;text-align:center;color:var(--ink);font:500 italic clamp(22px,2vw,30px) Corm,serif;opacity:0}
+footer{background:var(--canvas);color:var(--ink);padding:8vh 0 50px;position:relative}
+.dirs{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,460px) minmax(0,1fr);gap:clamp(16px,3vw,50px);align-items:center}
+.dirs .n{font:500 clamp(34px,4vw,64px)/.95 Corm,serif}.dirs .n:last-child{text-align:right}.dirs .n span{display:block;font:600 16px/1.4 Man;color:#8a563f;margin-top:14px}
+.dirs svg{width:100%;overflow:visible}
+.ft{font-size:clamp(46px,7.6vw,128px);background:none;color:var(--ink);text-align:center;margin-bottom:5vh}
+.cr{margin-top:9vh;border-top:2px solid var(--ink)}
+.cr div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:16px 0;border-bottom:1px solid rgba(21,16,12,.2)}
+.cr b{font:500 25px/1.15 Corm,serif}
+.end{display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin-top:7vh}.end img{height:54px}.end .up2{margin-left:auto;color:var(--ink);border-color:var(--ink)}
+@media(max-width:760px){.dirs{grid-template-columns:1fr 1fr}.dirs svg{grid-column:1/-1;grid-row:1}.cr div{grid-template-columns:1fr;gap:2px}}
+
+dialog{border:0;padding:0;margin:auto;background:transparent;color:var(--cr);max-width:min(1240px,94vw);width:100%;max-height:94vh}
+dialog::backdrop{background:rgba(3,7,9,.975)}
+.lbx{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(20px,4vw,60px);align-items:center}
+.lbx .i{max-height:88vh;width:100%;object-fit:contain}
+.lbx h3{font-size:clamp(34px,4vw,60px);margin:10px 0 14px}.lbx p{color:#c6d1ce;margin-top:14px}.lbx .acts{margin-top:28px}
+@media(max-width:800px){.lbx{grid-template-columns:1fr}.lbx .i{max-height:56vh}}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,160%);z-index:90;background:var(--cr);color:var(--ink);padding:15px 26px;font-weight:600;transition:transform .4s,opacity .3s;max-width:92vw;opacity:0;pointer-events:none}.toast.on{transform:translate(-50%,0);opacity:1}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body><div id="intro" role="button" tabindex="0" aria-label="Войти на выставку"><div class="sq"><svg viewBox="0 0 400 400" fill="none" stroke="#4a4540" stroke-width=".8" id="crk"></svg></div><p>Войдите в квадрат</p></div>
+
+<header class="top" id="top">
+  <img class="lg l" data-a="img/logo_l.png" alt="120 лет РЭУ им. Г. В. Плеханова"><img class="lg d" data-a="img/logo_d.png" alt="120 лет РЭУ им. Г. В. Плеханова">
+  <img class="lg l v" data-a="img/vs_l.png" alt="Высшая школа креативных индустрий"><img class="lg d v" data-a="img/vs_d.png" alt="Высшая школа креативных индустрий">
+  <div class="who"><b>Университет талантливых людей</b><i style="font-style:normal">Высшая школа креативных индустрий</i></div>
+  <nav aria-label="Разделы"><a href="#b1">Птушко</a><a href="#b2">Садко</a><a href="#hang">Работы</a><a href="#b4">Создать арт</a><a href="#authors">Авторы</a></nav>
+  <button class="snd" id="snd" aria-pressed="false">Гусли</button>
+  <div class="prog" id="prog" aria-hidden="true"></div>
+</header>
+
+<main>
+<section id="hero"><div class="hs">
+  <canvas id="gl" aria-label="Чёрный квадрат из модулей рассыпается и собирается работами студентов"></canvas>
+  <div class="hc" id="hc">
+    <h1 style="line-height:.8"><span class="k2" aria-label="К в квадрате">К<svg class="sq2" id="sq2" viewBox="0 0 130 130" aria-hidden="true"></svg></span></h1>
+    <div class="t">Креатив в квадрате</div>
+    <p class="d">Галерея QR-арта студентов РЭУ, посвящённая Александру Птушко. Он снимал сказки, в которые верили. Мы собрали из них код, который сканируется.</p>
+    <div class="a"><a class="btn p" href="#b1">Войти на выставку</a><a class="btn" href="#b4">Создать свой QR-арт</a></div>
+  </div>
+  <div class="eqn" id="eqn">креатив Птушко<br>× креатив студентов<br>= К²</div>
+</div></section>
+
+<section id="b1" class="depth"><div class="wrap">
+  <div class="num">Александр Птушко</div>
+  <h2>Талант<br><i>сквозь время</i></h2>
+  <div class="bust">
+    <div class="ped"><canvas id="bustc" aria-label="Объёмный портрет Александра Птушко из модулей, поворачивается за курсором"></canvas><div class="plinth"><div><b>Александр Птушко</b><span>1900–1973</span></div></div></div>
+    <div class="txt fade">
+      <p class="lead">В 1923–1926 годах он учился в Московском институте народного хозяйства имени Плеханова. Сегодня это РЭУ.</p>
+      <p class="lead">С 1927 года Птушко работал в кино: делал кукол, придумывал трюки и комбинированные съёмки. В 1969 году стал народным артистом СССР.</p>
+      <button class="flag" data-open="zad"><img data-a="img/h_zad.jpg" alt=""><span><small>Флагман блока</small><strong>Мечтай. Смотри. Создавай.</strong>Задирака, РСО-02. Единственная работа, где режиссёр сам вошёл в кадр</span></button>
+    </div>
+  </div>
+  <h3 class="fade" style="margin-top:14vh;font-size:clamp(34px,4.6vw,72px);max-width:14em">Один портрет, восемь материалов. Каждый взят из своего года</h3>
+</div>
+  <div class="arc" id="arc1" style="--ah:min(74vh,640px)"></div>
+  <div class="wrap cap" id="cap1"></div>
+</section>
+
+<section id="b2"><div class="wrap">
+  <div class="num">Кино</div>
+  <h2>Садко<br><i>и глубина звука</i></h2>
+  <div class="dive">
+    <div class="lens" id="lens" role="img" aria-label="QR-арт «Садко. Глубина звука»: под курсором картина превращается в код"><img data-a="img/lens_a.jpg" alt=""><img class="cd" data-a="img/lens_b.jpg" alt="QR-код из корабля-гуслей, ведёт на страницу фильма «Садко»"><span class="rg"></span></div>
+    <div class="fade">
+      <h3>Проведите по струнам. Под водой код</h3>
+      <p style="margin-top:14px;color:#c6d1ce">Корабль превращён в гусли, а гусли в QR. Раскройте картину целиком и наведите камеру телефона: откроется страница фильма на сайте «Мосфильма».</p>
+      <button class="btn p" id="full">Раскрыть код целиком</button>
+      <ol class="path"><li><b>Былина</b>Новгородский гусляр Садко попадает к морскому царю</li><li><b>Фильм, 1952</b>Птушко показывает подводное царство. В 1953 году картина получает «Серебряного льва» в Венеции</li><li><b>QR-арт, 2026</b>Мария Першина и Юрий Юрченко прячут в корабль код и три золотых пера</li></ol>
+    </div>
+  </div>
+  <h3 class="sub fade" style="font-size:clamp(34px,4.6vw,72px)">И другие чудеса Птушко</h3>
+</div>
+  <div class="arc" id="arc2" style="--ah:min(66vh,560px)"></div>
+  <div class="wrap cap" id="cap2"></div>
+</section>
+
+<section id="b3"><div class="tun" id="tun">
+  <div class="th" id="th"><h2>Выставка<br><i>в выставке</i></h2><p>Квадрат внутри квадрата. Листайте, чтобы идти вглубь. Любую работу можно открыть</p></div>
+  <div class="w" id="tw"></div><div class="tc" id="tc" aria-hidden="true"></div>
+</div></section>
+<section id="hang" class="depth"><div class="wrap">
+  <div class="num">Работы студентов</div>
+  <h3 style="font-size:clamp(40px,6vw,92px)">Флагманы и вся коллекция</h3>
+  <p class="lead" style="margin-top:16px">Все работы сведены к одной медной гамме. Наведите курсор или нажмите, и вернётся авторский цвет. Голосуйте квадратом под работой.</p>
+  <div class="fl3" id="fl3"></div>
+  <div class="flt" id="flt" role="group" aria-label="Фильтр по фильму"></div>
+  <div class="rest" id="rest"></div>
+</div></section>
+
+<section id="b4" class="depth"><div class="wrap">
+  <div class="num">Иммерсия, игра</div>
+  <h2>Создай<br><i>свой QR-арт</i></h2>
+  <p class="lead">Картина здесь сама становится кодом. Возьмите сюжет Птушко или своё фото, выберите форму модулей, а страница проверит, читается ли результат.</p>
+  <div class="mk">
+    <div class="easel"><div class="box"><canvas id="art" width="1176" height="1176" aria-label="Ваш QR-арт"></canvas><div class="tiles" id="tiles"></div></div>
+      <div class="stat" id="stat" role="status"><i></i><span>Собираю код</span></div>
+      <div class="acts"><button class="btn p" id="save">Скачать плакат</button><button class="btn" id="play">Сыграть: собери квадрат</button></div>
+    </div>
+    <div class="ctl">
+      <div><h3>Картина</h3><div class="srcs" id="srcs"></div><label class="btn up">Загрузить своё фото<input type="file" id="file" accept="image/*" hidden></label></div>
+      <div><h3>Из чего сложить</h3><div class="ops" id="forms"></div></div>
+      <div><h3>Цвет</h3><div class="ops" id="pals"></div></div>
+      <div><h3>Баланс</h3><input type="range" id="kk" min="0" max="100" value="38" aria-label="Баланс картины и кода"><div class="rl"><span>больше картины</span><span>больше кода</span></div></div>
+      <label><h3>Куда ведёт код</h3><input type="text" id="url" value="https://www.rea.ru" maxlength="160"></label>
+      <label><h3>Автор</h3><input type="text" id="nm" placeholder="Имя и фамилия" maxlength="44"></label>
+    </div>
+  </div>
+</div></section>
+
+<section id="fin"><div class="fs" id="fs"><div class="bk" id="bk"><h2 id="fh">Квадрат<br>собран</h2><img id="fi" alt=""></div><p id="fp">Вы дошли до конца. Последнее место на стене ждёт ваш арт</p></div></section>
+</main>
+
+<footer id="authors"><div class="wrap">
+  <h2 class="ft">Кто это придумал</h2>
+  <div class="dirs">
+    <div class="n">Мария Першина<span>Креативный директор</span></div>
+    <svg viewBox="0 0 400 440" id="faces" role="img" aria-label="Две половины лица соединяются в одно">
+      <g id="fL"><path d="M200 30C110 30 62 98 62 190c0 60 6 116-14 176h70c20 34 52 50 82 50z" fill="#15100c"/><path d="M200 84c-52 0-84 44-84 118 0 74 34 140 84 140z" fill="#d9ab90"/><rect x="138" y="184" width="40" height="13" fill="#15100c"/><path d="M200 292h-30c4 16 16 22 30 22z" fill="#b8785a"/><path d="M200 342v74h-34v-86z" fill="#c08e74"/><path d="M200 416v24H40c10-28 60-40 126-44z" fill="#b8785a"/></g>
+      <g id="fR"><path d="M200 34c84-4 130 44 132 112 0 24-6 44-12 58H200z" fill="#15100c"/><path d="M200 84c54 0 88 44 88 118 0 74-36 140-88 140z" fill="#f3e0cf"/><path d="M200 84c60-4 92 20 100 84-40-6-76-24-100-54z" fill="#15100c"/><rect x="224" y="184" width="40" height="13" fill="#15100c"/><path d="M200 292h30c-4 16-16 22-30 22z" fill="#15100c"/><path d="M200 342v74h36v-88z" fill="#d9c2ad"/><path d="M200 416v24h164c-8-30-62-44-128-46z" fill="#15100c"/></g>
+      <path id="fN" d="M200 60V440" stroke="#efe5d6" stroke-width="5"/>
+    </svg>
+    <div class="n">Юрий Юрченко<span>Креативный директор, разработка</span></div>
+  </div>
+  <div class="cr" id="cr"></div>
+  <div class="end"><img data-a="img/logo_d.png" alt="120 лет РЭУ"><img data-a="img/vs_d.png" alt="Высшая школа креативных индустрий"><div><b>Университет талантливых людей</b><br>Высшая школа креативных индустрий РЭУ им. Г. В. Плеханова</div><a class="btn up2" href="#hero">Войти ещё раз</a></div>
+</div></footer>
+
+<dialog id="lb" aria-label="Работа крупно"><div class="lbx"><img class="i" id="li" alt=""><div><div id="lf" style="color:var(--cu2)"></div><h3 id="lt"></h3><div id="la" style="font-weight:600"></div><p id="ld"></p><div class="acts"><button class="btn" id="lp">Назад</button><button class="btn" id="ln">Дальше</button><a class="btn" id="lw" target="_blank" rel="noopener">Найти фильм</a><button class="btn p" id="lc">Закрыть</button></div></div></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="lib/qrcode.js"></script><script src="lib/jsqr.js"></script><script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const A=p=>(window.EMB&&window.EMB[p])||p;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mixn=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const loadImg=p=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=A(p)});
+$$('[data-a]').forEach(i=>i.src=A(i.dataset.a));
+let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2800)};
+
+/* ===== данные: порядок задаёт рейтинг, top:1 поднимает работу во флагманы ===== */
+const W=[
+ {id:'per',top:1,t:'Садко. Глубина звука',f:'Садко',y:1952,g:'РСО-04',a:'Мария Першина, Юрий Юрченко',i:['per'],d:'Корабль Садко превращён в гусли, а вся картина целиком работает как QR-код. Внутри спрятаны три золотых пера.',u:'https://mosfilm.ru/cinema/films/sadko/'},
+ {id:'akh',top:1,t:'Жар-птица в коде',f:'Садко',y:1952,a:'Ахполова, Рябова',i:['akh'],d:'QR расписан как лаковая миниатюра: в модулях живут волны, рыбы, гусли и Жар-птица.'},
+ {id:'vor',top:1,t:'Наведи камеру на водоворот',f:'Садко',y:1952,a:'',i:['vor'],d:'Код закручен в морской водоворот. К нему идёт крошечный корабль с алым парусом.'},
+ {id:'kar',t:'Некоторые истории невозможно уместить в кадр',f:'Садко',y:1952,a:'Караман, Савкина',i:['kar2','kar1','kar3','kar4','kar5'],d:'Серия из пяти работ: сказка выходит из киноэкрана, становится мозаикой, кораблём и медальоном.'},
+ {id:'zad',t:'Мечтай. Смотри. Создавай.',f:'Алые паруса',y:1961,g:'РСО-02',a:'Задирака',i:['zad'],d:'Код на старом пергаменте между алыми парусами и кинокамерой. Сверху на него смотрит сам Птушко.'},
+ {id:'ngu',t:'Песня над волнами',f:'Садко',y:1952,a:'Нгуен Чан Хоанг',i:['ngu'],d:'Сквозь модули кода проступает Садко, морская царевна наблюдает за ним из глубины.'},
+ {id:'bog',t:'Сказочный мир Александра Птушко',f:'Садко',y:1952,a:'Богацкая, Пелевина, Митина',i:['bog'],d:'Садко плывёт к подводному граду, а код лежит в золотой раме как сокровище.'},
+ {id:'suv',t:'Код морского царства',f:'Садко',y:1952,a:'Мария Суворкина, Кэтэлина Нестеренко',i:['suv'],d:'Код обрамляют золотые рыбы, волны и раковина. Он выглядит как часть сокровищ морского царства.'},
+ {id:'sal',t:'Код Лукоморья',f:'Руслан и Людмила',y:1972,a:'Дарья Салаева',i:['sal'],d:'Дуб, золотая цепь и учёный кот: Лукоморье узнаётся сразу.'}];
+const film=w=>w.u||'https://yandex.ru/video/search?text='+encodeURIComponent(w.f+' фильм Птушко '+w.y);
+const PT=[
+ [1923,'Конторская линейка','Студент института народного хозяйства. Портрет расчерчен строками бухгалтерской книги.'],
+ [1935,'Кукольный театр','«Новый Гулливер», первый в истории кино полнометражный объёмный анимационный фильм.'],
+ [1946,'Малахит','«Каменный цветок». Лицо проступает в узоре уральского камня.'],
+ [1952,'Струны и волны','«Садко». Каждая линия здесь струна, которую качает вода.'],
+ [1956,'Кольчуга','«Илья Муромец», первый советский широкоэкранный фильм.'],
+ [1961,'Паруса','«Алые паруса». Портрет сшит из алых треугольников.'],
+ [1972,'Золотая цепь','«Руслан и Людмила», последняя сказка режиссёра.'],
+ [2026,'Код','Этот портрет сканируется: он открывает статью о Птушко в Большой российской энциклопедии.','https://bigenc.ru/c/ptushko-aleksandr-lukich-b94f7a']];
+const FM=[
+ [1935,'Новый Гулливер','Куклы и живой актёр играют в одном кадре.'],
+ [1939,'Золотой ключик','Игровое кино встречается с объёмной мультипликацией.'],
+ [1946,'Каменный цветок','Уральский сказ Бажова в цвете.'],
+ [1952,'Садко','«Серебряный лев» Венецианского кинофестиваля 1953 года.','https://mosfilm.ru/cinema/films/sadko/'],
+ [1956,'Илья Муромец','Былина на широком экране.'],
+ [1959,'Сампо','Волшебная мельница из карело-финского эпоса.'],
+ [1961,'Алые паруса','Феерия Грина, к которой обратились и студенты.'],
+ [1964,'Сказка о потерянном времени','Школьники, которые тратили время зря и состарились.'],
+ [1966,'Сказка о царе Салтане','Пушкин, Лебедь и остров Буян.'],
+ [1972,'Руслан и Людмила','Последний фильм Птушко.']];
+
+/* ===== степень К: чёрный квадрат из модулей, цифра набрана как код ===== */
+const SQ2=(()=>{const D=['.XXX.','X...X','....X','...X.','..X..','.X...','XXXXX'],n=13,r=(s=>()=>(s=s*16807%2147483647)/2147483647)(41),o=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++){const e=!x||!y||x===n-1||y===n-1,d=(D[y-3]||'')[x-4]==='X',k=x+y-18+r()*2.6;const c=d?'#fff1e2':e?'#d39f85':(r()<.16?'#262a2a':'#151919');let X=x*10,Y=y*10,s=9.2,a=0,lo=0;if(!d&&k>0&&x>5&&y>5){const t=Math.min(1,k/6);lo=1;X+=(r()*.9+.15)*t*30;Y+=(r()*.9+.1)*t*26;s*=1-.5*t*r();a=(r()-.5)*90*t}o.push({X,Y,s,a,c:lo&&!e?(r()<.4?'#d39f85':'#3b3130'):c,lo,p:r(),q:r()})}return o})();
+$('#sq2').innerHTML=SQ2.map(m=>`<g${m.lo?` class="lo" style="--dx:${(m.p*7).toFixed(1)}px;--dy:${(m.q*8-1).toFixed(1)}px;--a:${((m.p-.5)*16).toFixed(0)}deg;--d:${(-m.q*5).toFixed(1)}s;transform-box:fill-box;transform-origin:center"`:''}><rect x="${m.X.toFixed(1)}" y="${m.Y.toFixed(1)}" width="${m.s.toFixed(1)}" height="${m.s.toFixed(1)}" fill="${m.c}" transform="rotate(${m.a.toFixed(0)} ${(m.X+m.s/2).toFixed(1)} ${(m.Y+m.s/2).toFixed(1)})"/></g>`).join('');
+function drawSq2(x,X,Y,z){const k=z/130;for(const m of SQ2){x.save();x.translate(X+(m.X+m.s/2)*k,Y+(m.Y+m.s/2)*k);x.rotate(m.a*Math.PI/180);x.fillStyle=m.c;x.fillRect(-m.s*k/2,-m.s*k/2,m.s*k,m.s*k);x.restore()}}
+
+/* ===== звук: щипок струны ===== */
+let ac=null,son=false;const N=[196,220,262,294,330,392,440,523,587,659];
+function pluck(f,g=.22){if(!son||!ac)return;const sr=ac.sampleRate,l=sr*1.7|0,b=ac.createBuffer(1,l,sr),d=b.getChannelData(0),n=Math.round(sr/f);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;for(let i=n;i<l;i++)d[i]=(d[i-n]+d[i-n+1]||0)*.4985;const s=ac.createBufferSource(),v=ac.createGain();v.gain.value=g;s.buffer=b;s.connect(v).connect(ac.destination);s.start()}
+function sound(on){son=on;$('#snd').setAttribute('aria-pressed',on);if(on)try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();[262,330,392].forEach((f,i)=>setTimeout(()=>pluck(f),i*130))}catch(e){son=false}}
+$('#snd').onclick=()=>sound(!son);
+
+/* ===== вход ===== */
+{const r=(s=>()=>(s=s*16807%2147483647)/2147483647)(77);let p='';for(let i=0;i<46;i++){let x=r()*400,y=r()*400,a=r()*6.3,d=`M${x|0} ${y|0}`;for(let k=0;k<6;k++){a+=(r()-.5)*1.5;x+=Math.cos(a)*24;y+=Math.sin(a)*24;d+=`L${x|0} ${y|0}`}p+=`<path d="${d}"/>`}$('#crk').innerHTML=p;
+ const el=$('#intro');let done=false;const go=()=>{if(done)return;done=true;el.classList.add('go');setTimeout(()=>{el.classList.add('off');heroStart()},1350);setTimeout(()=>el.remove(),2100)};
+ if(calm||location.hash.length>1||scrollY>40){el.remove();done=true;setTimeout(()=>heroStart(),0)}else{el.onclick=go;el.onkeydown=go;addEventListener('wheel',go,{once:true,passive:true});addEventListener('touchmove',go,{once:true,passive:true});setTimeout(go,1700)}}
+
+/* ===== WebGL: минимальный движок для модулей ===== */
+const M4={persp(f,a,n,r){const t=1/Math.tan(f/2);return[t/a,0,0,0,0,t,0,0,0,0,(r+n)/(n-r),-1,0,0,2*r*n/(n-r),0]},mul(a,b){const o=[];for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o},
+ trs(x,y,z,rx,ry,rz){const[a,b,c,d,e,f]=[Math.cos(rx),Math.sin(rx),Math.cos(ry),Math.sin(ry),Math.cos(rz),Math.sin(rz)];return[c*e,b*d*e+a*f,-a*d*e+b*f,0,-c*f,-b*d*f+a*e,a*d*f+b*e,0,d,-b*c,a*c,0,x,y,z,1]}};
+const CUBE=(()=>{const o=[];const q=(n,u,v)=>{const c=(s,t)=>[0,1,2].map(i=>.5*(n[i]+s*u[i]+t*v[i])).concat(n);[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]].forEach(([s,t])=>o.push(...c(s,t)))};q([0,0,1],[1,0,0],[0,1,0]);q([0,0,-1],[-1,0,0],[0,1,0]);q([1,0,0],[0,0,-1],[0,1,0]);q([-1,0,0],[0,0,1],[0,1,0]);q([0,1,0],[1,0,0],[0,0,-1]);q([0,-1,0],[1,0,0],[0,0,1]);return new Float32Array(o)})();
+function GL(cv,vs,fs){const g=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true});if(!g)return null;const p=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,vs],[g.FRAGMENT_SHADER,fs]]){const h=g.createShader(t);g.shaderSource(h,'#version 300 es\nprecision highp float;\n'+s);g.compileShader(h);if(!g.getShaderParameter(h,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(h));g.attachShader(p,h)}g.linkProgram(p);g.useProgram(p);const L={};
+ const o={g,u:n=>L[n]??(L[n]=g.getUniformLocation(p,n)),f(n,...v){g['uniform'+v.length+'f'](o.u(n),...v)},m(n,v){g.uniformMatrix4fv(o.u(n),false,v)},i(n,v){g.uniform1i(o.u(n),v)},
+ vao(inst,sizes){const v=g.createVertexArray();g.bindVertexArray(v);const at=(name,buf,s,str,off,div)=>{const l=g.getAttribLocation(p,name);if(l<0)return;g.bindBuffer(g.ARRAY_BUFFER,buf);g.enableVertexAttribArray(l);g.vertexAttribPointer(l,s,g.FLOAT,false,str*4,off*4);g.vertexAttribDivisor(l,div)};const cb=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,cb);g.bufferData(g.ARRAY_BUFFER,CUBE,g.STATIC_DRAW);at('aP',cb,3,6,0,0);at('aN',cb,3,6,3,0);const ib=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,ib);g.bufferData(g.ARRAY_BUFFER,inst,g.STATIC_DRAW);const str=sizes.reduce((a,b)=>a+b[1],0);let off=0;for(const[n,s]of sizes){at(n,ib,s,str,off,1);off+=s}return{v,n:inst.length/str}},
+ draw(v){g.bindVertexArray(v.v);g.drawArraysInstanced(g.TRIANGLES,0,36,v.n)},
+ tex(src){const t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,src);g.generateMipmap(g.TEXTURE_2D);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);return t},
+ bind(t,k){g.activeTexture(g.TEXTURE0+k);g.bindTexture(g.TEXTURE_2D,t)},
+ size(){const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth*d|0,h=cv.clientHeight*d|0;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}g.viewport(0,0,w,h);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.enable(g.DEPTH_TEST);return w/h}};return o}
+/* рисуем только то, что на экране */
+function loop(el,fn){let on=false,raf=0;const t=n=>{if(!on)return;fn(n/1000);raf=requestAnimationFrame(t)};new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;raf=requestAnimationFrame(t)}else if(!v){on=false;cancelAnimationFrame(raf)}}).observe(el)}
+const ROT=`mat3 rx(float a){float s=sin(a),c=cos(a);return mat3(1,0,0,0,c,s,0,-s,c);}mat3 ry(float a){float s=sin(a),c=cos(a);return mat3(c,0,-s,0,1,0,s,0,c);}`;
+
+/* ===== первый экран: квадраты ===== */
+let heroOn=false;const heroStart=()=>{heroOn=true};
+(async()=>{const cv=$('#gl'),o=GL(cv,`in vec3 aP,aN;in vec2 aC;in vec4 aR;uniform mat4 uV,uM;uniform float uN,uS,uF,uX,uT,uE;uniform vec2 uP;out vec2 a,b;out vec3 n;out float k,m;${ROT}
+void main(){vec2 c=aC-.5;float w=(aC.x+1.-aC.y)*.36+aR.x*.12;float f=smoothstep(w,w+.16,uF);float ang=f*3.14159265;
+float ord=aR.y*.45+(1.-aC.x)*.3+(aC.y)*.25;float s=smoothstep(0.,1.,clamp(uX*2.-ord,0.,1.));
+float q=smoothstep(uE,uE+.34,aC.x*.55+(1.-aC.y)*.55+aR.z*.14)*(.55+.45*sin(uT*.7+aR.w*6.28));
+vec2 dl=c*uS-uP;float d=length(dl);float ms=exp(-d*d*3.2);
+vec3 p=aP;float cs=uS/uN;float sc=mix(.988,.86,clamp(sin(ang)+ms+q*2.,0.,1.));sc*=1.-.45*s-.4*q;
+p.z*=1.4;p=rx(ang+(s*9.+q*3.)*(aR.x-.3)+ms*aR.w*1.6)*ry((s*8.+q*2.)*(aR.y-.5)+ms*(aR.z-.5)*2.)*p*cs*sc;
+vec3 g=vec3(c*uS,sin(ang)*cs*2.);
+g+=normalize(vec3(aR.x-.5+c.x*.9,aR.y-.45+c.y*.9,aR.z*1.3+.1))*s*(1.2+aR.w*4.6);
+g+=vec3(aR.x*.9,-aR.y*.8,aR.z*.8-.2)*q*(.5+.4*sin(uT*.5+aR.y*6.));
+g+=vec3(normalize(dl+1e-4)*ms*.22,ms*(.25+aR.w*.75));
+gl_Position=uV*uM*vec4(p+g,1.);vec3 nn=rx(ang)*aN;n=mat3(uM)*nn;a=aC+aP.xy/uN;b=aC+vec2(aP.x,-aP.y)/uN;k=aN.z;m=s;}`,
+`in vec2 a,b;in vec3 n;in float k,m;uniform sampler2D tA,tB;uniform float uG;out vec4 o;void main(){vec3 c;vec3 N=normalize(n);if(k>.5)c=texture(tA,a).rgb;else if(k<-.5)c=texture(tB,b).rgb;else c=vec3(.62,.41,.31)*(.45+.55*max(0.,dot(N,normalize(vec3(-.4,.7,.6)))));
+float sp=pow(max(0.,dot(N,normalize(vec3(-.35,.45,.85)))),18.);if(abs(k)>.5)c=c*(.62+.40*max(0.,N.z))+vec3(1.,.82,.68)*sp*.06*(1.+m*3.);o=vec4(c*uG,1.)*1.;}`);
+ if(!o){return}
+ const blk=document.createElement('canvas');blk.width=blk.height=512;{const x=blk.getContext('2d'),r=(s=>()=>(s=s*16807%2147483647)/2147483647)(9);x.fillStyle='#111213';x.fillRect(0,0,512,512);x.strokeStyle='rgba(214,170,145,.20)';x.lineWidth=.9;for(let i=0;i<70;i++){let X=r()*512,Y=r()*512,a=r()*7;x.beginPath();x.moveTo(X,Y);for(let k=0;k<7;k++){a+=(r()-.5)*1.4;X+=Math.cos(a)*22;Y+=Math.sin(a)*22;x.lineTo(X,Y)}x.stroke()}x.strokeStyle='rgba(240,195,166,.75)';x.lineWidth=5;x.strokeRect(2.5,2.5,507,507)}
+ const names=['sad','akh','vor','zad','bog','ngu','kar1','kar2'],T={blk:o.tex(blk)};
+ const ready=n=>T[n]||T.blk;loadImg('img/h_sad.jpg').then(i=>T.sad=o.tex(i)).then(()=>names.slice(1).forEach(n=>loadImg(`img/h_${n}.jpg`).then(i=>T[n]=o.tex(i))));
+ const grid=n=>{const a=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++)a.push((x+.5)/n,(y+.5)/n,Math.random(),Math.random(),Math.random(),Math.random());return o.vao(new Float32Array(a),[['aC',2],['aR',4]])};
+ const G1=grid(48),G2=grid(26);
+ const S=[{g:G1,n:48,s:3.5,x:0,y:0,z:0,r:[0,0,0],A:'blk',B:'sad',f:0,seq:['sad','blk','akh','blk','vor','blk'],i:0,next:.35,hold:5.2,e:.86},
+  {g:G2,n:26,s:1.5,x:-1.72,y:1.42,z:.75,r:[.05,.2,.05],A:'blk',B:'akh',f:0,seq:['akh','kar2','zad'],i:0,next:1.3,hold:6.4,e:1.15},
+  {g:G2,n:26,s:1.62,x:1.66,y:.35,z:1.0,r:[-.04,-.16,-.04],A:'blk',B:'vor',f:0,seq:['vor','bog','kar1'],i:0,next:1.9,hold:7.1,e:1.15},
+  {g:G2,n:26,s:1.28,x:-1.35,y:-1.55,z:1.25,r:[-.06,.14,-.06],A:'blk',B:'zad',f:0,seq:['zad','ngu','bog'],i:0,next:2.5,hold:6.9,e:1.1}];
+ let mx=0,my=0,tx=0,ty=0,hx=-9,hy=-9,t0=null,lt=0;const hs=cv.parentElement;
+ hs.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=1-(e.clientY-r.top)/r.height*2;hx=tx;hy=ty});hs.addEventListener('pointerleave',()=>{hx=hy=-9});
+ loop(cv,t=>{const dt=Math.min(.05,t-lt||.016);lt=t;if(heroOn&&t0===null)t0=t;const tm=t0===null?0:t-t0;const asp=o.size(),g=o.g;mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+  const mob=asp<1,sc=clamp(scrollY/innerHeight/.72),D=mob?14.6:10.1,F=.62;const h=Math.tan(F/2)*D,V=M4.mul(M4.persp(F,asp,.1,60),[1,0,0,0,0,1,0,0,0,0,1,0,0,0,-D+sc*3.4,1]);o.m('uV',V);
+  const ox=mob?0:Math.min(h*asp*.46,h*asp-3.42),oy=mob?2.0:.24;const enter=ease(clamp(tm/1.5));
+  S[3].x=mob?.95:-1.35;S[3].y=mob?-1.75:-1.55;for(const q of S){if(heroOn&&tm>q.next){if(calm){q.f=1}else q.f=Math.min(1,q.f+dt*.62);if(q.f>=1){q.A=q.B;q.i=(q.i+1)%q.seq.length;q.B=q.seq[q.i];q.f=0;q.next=tm+(calm?1e9:q.A==='blk'?1.1:q.hold)}}
+   const by=Math.sin(t*.6+q.s*3)*.05*q.z,ex=1-enter,X=ox+q.x*(1+ex*.9)+mx*.16*(1+q.z),Y=oy+q.y*(1+ex*.9)+by+my*.1*(1+q.z);
+   const r=[q.r[0]-my*.16,q.r[1]-.17+mx*.26,q.r[2]];o.m('uM',M4.trs(X,Y,q.z-ex*2,...r));o.f('uN',q.n);o.f('uS',q.s);o.f('uF',q.f*1.02);o.f('uX',clamp(sc*1.15+(q===S[0]?0:ex*.6)));o.f('uT',t);o.f('uE',q.e);o.f('uG',1-sc*.35);
+   const pz=(D-sc*3.4-q.z)/D;o.f('uP',(hx*h*asp*pz-X),(hy*h*pz-Y));o.bind(ready(q.A),0);o.bind(ready(q.B),1);o.i('tA',0);o.i('tB',1);o.draw(q.g)}
+  const hc=$('#hc');hc.style.opacity=1-clamp(sc*2.2);hc.style.transform=`translateY(${-sc*90}px)`;$('#eqn').style.opacity=1-clamp(sc*2.2)});
+})();
+
+/* ===== бюст ===== */
+(async()=>{const cv=$('#bustc'),o=GL(cv,`in vec3 aP,aN;in vec4 aQ;in vec4 aR;uniform mat4 uV,uM;uniform float uX,uT;out vec3 n;out float l;${ROT}
+void main(){float s=smoothstep(0.,1.,clamp(uX*1.9-aR.x*.9,0.,1.));vec3 p=aP*vec3(.0405,.0405,1.);float dz=aQ.z*1.18+aQ.w*.30;p.z=(aP.z-.5)*mix(.34+dz*.25,.045,min(1.,s*4.))+dz;p.xy*=1.-.15*s;
+vec3 g=vec3(aQ.xy,0.);g+=vec3((aR.y-.5)*2.6,-1.3+aR.z*2.6,(aR.w-.5)*2.4)*s;if(s>.001)p=rx(s*aR.y*8.)*ry(s*aR.z*8.)*(p-vec3(0,0,dz))+vec3(0,0,dz);
+float br=sin(uT*1.1+aQ.y*2.6+aQ.x*1.7)*.012;gl_Position=uV*uM*vec4(p+g+vec3(0,0,br-.6),1.);n=mat3(uM)*aN;l=aQ.w;}`,
+`in vec3 n;in float l;out vec4 o;void main(){vec3 N=normalize(n);vec3 a=vec3(.085,.055,.045),b=vec3(.72,.44,.32),c=vec3(1.,.90,.80);float t=clamp(l*1.25,0.,1.);vec3 k=t<.5?mix(a,b,t*2.):mix(b,c,t*2.-1.);float d=max(0.,dot(N,normalize(vec3(-.45,.5,.8))));float rim=max(0.,dot(N,normalize(vec3(.9,.15,.1))));k=k*(.34+.8*d)+vec3(.12,.36,.38)*rim*.55+vec3(1.,.85,.7)*pow(d,24.)*.12;o=vec4(k,1.);}`);if(!o)return;
+ const im=await loadImg('img/relief.png'),c=document.createElement('canvas');c.width=72;c.height=96;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,72,96).data,a=[];
+ for(let y=0;y<96;y++)for(let X=0;X<72;X++){const k=(y*72+X)*4;if(d[k+1]<120)continue;a.push((X-36.5)*.0415,(50-y)*.0415,d[k+2]/255,d[k]/255,Math.random(),Math.random(),Math.random(),Math.random())}
+ const v=o.vao(new Float32Array(a),[['aQ',4],['aR',4]]);let ry=0,rx=0,tY=.0,tX=0,s=calm?0:1,drag=null;
+ addEventListener('pointermove',e=>{if(drag!==null){tY=clamp(tY+(e.clientX-drag)*.008,-1,1);drag=e.clientX;return}const r=cv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;tY=clamp((e.clientX-r.left-r.width/2)/innerWidth*1.5,-.75,.75);tX=clamp((e.clientY-r.top-r.height/2)/innerHeight*.5,-.25,.25)});
+ cv.addEventListener('pointerdown',e=>{drag=e.clientX});addEventListener('pointerup',()=>drag=null);addEventListener('pointercancel',()=>drag=null);
+ loop(cv,t=>{const asp=o.size();const b=cv.getBoundingClientRect();if(b.top<innerHeight*.62)s=Math.max(0,s-.014);ry+=(tY+Math.sin(t*.5)*.12-ry)*.06;rx+=(tX-rx)*.06;const D=asp<.8?8.2:7.1;o.m('uV',M4.mul(M4.persp(.6,asp,.1,40),[1,0,0,0,0,1,0,0,0,0,1,0,0,-.02,-D,1]));o.m('uM',M4.trs(0,0,0,rx,ry,0));o.f('uX',s);o.f('uT',t);o.draw(v)});
+})();
+
+/* ===== изогнутая стена ===== */
+function arc(el,cap,items,{ratio,step,pick}){let cur=0,pos=0,vel=0,down=null,moved=0,auto=!calm,w=0,h=0,R=0,active=-1;const ring=document.createElement('div');ring.className='ring';el.append(ring);el.tabIndex=0;el.setAttribute('role','group');
+ const P=items.map((it,i)=>{const b=document.createElement('button');b.className='pn';b.tabIndex=-1;b.setAttribute('aria-label',it.t);const m=new Image;m.src=A(it.img);m.alt='';b.append(m);b.onclick=()=>{if(moved>8)return;auto=false;const d=near(i);if(Math.abs(d)<.3)pick&&pick(i);else target=pos+d};ring.append(b);return b});
+ const n=items.length;let target=null;const near=i=>{let d=(i-pos)%n;if(d>n/2)d-=n;if(d<-n/2)d+=n;return d};
+ const fit=()=>{h=el.clientHeight*.70;w=h*ratio;const mw=innerWidth*.68;if(w>mw){w=mw;h=w/ratio}R=(w*1.05)/(2*Math.tan(step/2*Math.PI/180));P.forEach(b=>{b.style.width=w+'px';b.style.height=h+'px';b.style.left=-w/2+'px';b.style.top=-h/2+'px'})};fit();new ResizeObserver(fit).observe(el);
+ const cp=i=>{if(i===active)return;active=i;P.forEach((b,k)=>b.classList.toggle('on',k===i));cap.innerHTML=items[i].h+`<div class="nv"><button aria-label="Назад">←</button><button aria-label="Вперёд">→</button></div>`;const[a,b]=cap.querySelectorAll('.nv button');a.onclick=()=>go(-1);b.onclick=()=>go(1);if(!auto)pluck(N[i%N.length],.14)};
+ const go=d=>{auto=false;target=Math.round(target??pos)+d};
+ el.onkeydown=e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)};
+ el.addEventListener('pointerdown',e=>{down=e.clientX;moved=0;auto=false;target=null;vel=0;el.classList.add('drag')});
+ addEventListener('pointermove',e=>{if(down===null)return;const d=e.clientX-down;down=e.clientX;moved+=Math.abs(d);vel=-d/w;pos+=vel});
+ const up=()=>{if(down===null)return;down=null;el.classList.remove('drag');if(moved>8)target=Math.round(pos+vel*7)};addEventListener('pointerup',up);addEventListener('pointercancel',up);
+ el.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();auto=false;target=null;pos+=e.deltaX/w*.7;clearTimeout(el._w);el._w=setTimeout(()=>target=Math.round(pos),140)}},{passive:false});
+ const paint=()=>{P.forEach((b,i)=>{const d=near(i),a=d*step;if(Math.abs(a)>78){b.style.visibility='hidden';return}b.style.visibility='';b.style.transform=`translateZ(${R}px) rotateY(${-a}deg) translateZ(${-R}px)`;b.style.setProperty('--sh',clamp(Math.abs(d)*.2-.06,0,.62))});cp(((Math.round(pos)%n)+n)%n)};paint();
+ loop(el,()=>{if(target!==null){pos+=(target-pos)*.09;if(Math.abs(target-pos)<.002)pos=target}else if(auto&&down===null)pos+=.0022;paint()})}
+arc($('#arc1'),$('#cap1'),PT.map(p=>({t:p[1],img:`img/p${p[0]}.jpg`,h:`<div class="y">${p[0]}</div><div class="m"><h3>${p[1]}</h3><p>${p[2]}${p[3]?` <a href="${p[3]}" target="_blank" rel="noopener">Открыть статью</a>`:''}</p></div>`})),{ratio:.75,step:24});
+arc($('#arc2'),$('#cap2'),FM.map(p=>({t:p[1],img:`img/f${p[0]}.jpg`,h:`<div class="y">${p[0]}</div><div class="m"><h3>${p[1]}</h3><p>${p[2]} <a href="${p[3]||film({f:p[1],y:p[0]})}" target="_blank" rel="noopener">${p[3]?'Страница фильма':'Найти фильм'}</a></p></div>`})),{ratio:4/3,step:27});
+
+/* ===== линза Садко ===== */
+{const L=$('#lens'),B=$('#full');let x=.62,y=.52,tx=x,ty=y,r=.17,tr=.17,open=false,band=-1,idle=true;
+ L.addEventListener('pointermove',e=>{const b=L.getBoundingClientRect();tx=(e.clientX-b.left)/b.width;ty=(e.clientY-b.top)/b.height;idle=false;const k=Math.floor((tx+ty*.62)*8);if(k!==band){band=k;pluck(N[clamp(k,0,9)])}});
+ L.addEventListener('pointerleave',()=>idle=true);
+ const tg=()=>{open=!open;tr=open?1.5:.17;B.textContent=open?'Вернуть картину':'Раскрыть код целиком';if(open)[0,1,2,3,4,5].forEach(i=>setTimeout(()=>pluck(N[i+2]),i*110))};B.onclick=tg;L.onclick=tg;
+ loop(L,t=>{if(idle&&!open&&!calm){tx=.56+Math.sin(t*.55)*.27;ty=.52+Math.sin(t*.83)*.22}x+=(tx-x)*.12;y+=(ty-y)*.12;r+=(tr-r)*.045;L.style.setProperty('--x',x*100+'%');L.style.setProperty('--y',y*100+'%');L.style.setProperty('--r',r*100+'%')})}
+
+/* ===== туннель квадратов ===== */
+{const tw=$('#tw'),flat=[];W.forEach(w=>w.i.forEach((s,i)=>flat.push({w,s,i})));const GAP=1150,F=[],K=[],n=flat.length;
+ for(let i=0;i<n*2+3;i++){const f=document.createElement('div');f.className='fr';tw.append(f);F.push(f)}
+ flat.forEach((q,i)=>{const b=document.createElement('button');b.className='wk';b.innerHTML=`<div class="pic"><img src="${A(`img/d_${q.s}.jpg`)}" alt=""><img class="c" data-l="img/w_${q.s}.jpg" alt=""></div><div class="lb"><b>${esc(q.w.t)}</b><span>${esc(q.w.a)}</span></div>`;b.setAttribute('aria-label',q.w.t);b.onclick=()=>openLB(q.w.id,q.i);tw.append(b);K.push(b)});
+ const sec=$('#b3'),len=n*GAP+1500;let z=0,on=false;new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)tick()}).observe(sec);
+ const tick=()=>{if(!on)return;const r=sec.getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight));z+=(p*len-z)*(calm?1:.12);const mob=innerWidth<760,ww=Math.min(innerWidth*(mob?.76:.29),innerHeight*(mob?.5:.46));
+  $('#th').style.opacity=1-clamp(p*34);$('#th').style.transform=`scale(${1+p*9})`;
+  F.forEach((f,i)=>{const d=z-(i*GAP*.5+300);const vis=d<860&&d>-5200;f.style.visibility=vis?'':'hidden';if(vis){f.style.transform=`translateZ(${d}px) rotate(${(i*GAP*.5+300-z)*.004}deg)`;f.style.opacity=clamp((d+5200)/3200)*clamp((860-d)/300)}});
+  let best=0,bd=1e9;K.forEach((b,i)=>{const d=z-(i*GAP+2250);const vis=d<800&&d>-4600&&p>.004;b.style.visibility=vis?'':'hidden';const q=Math.abs(d+90);if(q<bd){bd=q;best=i}if(!vis)return;b.style.width=ww+'px';const sx=(i%2?1:-1)*innerWidth*(mob?.05:.2);b.style.transform=`translate(-50%,-50%) translate3d(${sx}px,${mob?0:-innerHeight*.02}px,${d}px)`;b.style.opacity=clamp((d+4600)/2200)*(mob?clamp((190-d)/210):clamp((560-d)/330));b.style.pointerEvents=d>-900&&d<(mob?120:330)?'auto':'none';const c=b.querySelector('.c');if(d>-2600&&!c.src)c.src=A(c.dataset.l);b.style.setProperty('--c',clamp((d+1150)/650))});
+  $('#tc').textContent=p>.01&&p<.995?`${best+1} из ${n}`:'';requestAnimationFrame(tick)}}
+
+/* ===== развеска, голоса ===== */
+let votes=st.get('kod-votes',{}),mine=new Set(st.get('kod-mine',[])),db=null,uid=null,flt='Все';const cn=id=>votes[id]||0;
+const card=w=>`<article class="it" id="w-${w.id}"><button class="ph" data-open="${w.id}" aria-label="Открыть: ${esc(w.t)}"><img src="${A(`img/d_${w.i[0]}.jpg`)}" alt="${esc(w.t)}" loading="lazy"><img class="c" src="${A(`img/w_${w.i[0]}.jpg`)}" alt="" loading="lazy"></button><h3>${esc(w.t)}</h3><p>${esc(w.a)}</p><p>${esc(w.f)}, ${w.y}${w.g?', '+w.g:''}${w.i.length>1?', серия из '+w.i.length:''}</p><div class="r"><button class="hrt" data-v="${w.id}" aria-pressed="${mine.has(w.id)}" aria-label="Голос за работу"><i></i><span>${cn(w.id)}</span></button></div></article>`;
+function wall(){$('#fl3').innerHTML=W.filter(w=>w.top).map(card).join('');$('#rest').innerHTML=W.filter(w=>!w.top&&(flt==='Все'||w.f===flt)).map(card).join('');$('#flt').innerHTML=['Все',...new Set(W.filter(w=>!w.top).map(w=>w.f))].map(f=>`<button class="chip" aria-pressed="${f===flt}" data-f="${esc(f)}">${esc(f)}</button>`).join('')}
+const cntv=()=>$$('.hrt').forEach(b=>{b.querySelector('span').textContent=cn(b.dataset.v);b.setAttribute('aria-pressed',mine.has(b.dataset.v))});wall();
+$('#flt').onclick=e=>{const b=e.target.closest('button');if(b){flt=b.dataset.f;wall()}};
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)return openLB(o.dataset.open,0);const v=e.target.closest('[data-v]');if(!v)return;const id=v.dataset.v,on=!mine.has(id);on?mine.add(id):mine.delete(id);if(!db){votes[id]=Math.max(0,cn(id)+(on?1:-1));st.set('kod-votes',votes)}st.set('kod-mine',[...mine]);if(on)pluck(392);if(db)db.doc('votes/'+uid).set({picks:[...mine]}).catch(()=>toast('Голос не сохранился, попробуйте ещё раз'));cntv()});
+let dl=null;(async()=>{try{if(!window.claude)return;claude.use('downloads').then(d=>dl=d);const[d,u]=[await claude.use('db'),await claude.use('user')];if(!d||!u)return;uid=await u.id();if(!uid)return;db=d;db.collection('votes').onSnapshot(s=>{const v={};s.docs.forEach(x=>{const p=(x.data()||{}).picks;if(Array.isArray(p))p.forEach(i=>{if(W.some(w=>w.id===i))v[i]=(v[i]||0)+1})});votes=v;cntv()},()=>{})}catch(e){}})();
+const FL=[];W.forEach(w=>w.i.forEach((s,i)=>FL.push({w,s,i})));let li=0;
+function showLB(){const{w,s,i}=FL[li];$('#li').src=A(`img/w_${s}.jpg`);$('#li').alt=w.t;$('#lf').textContent=`${w.f}, ${w.y}${w.g?', '+w.g:''}${w.i.length>1?`, ${i+1} из ${w.i.length}`:''}`;$('#lt').textContent=w.t;$('#la').textContent=w.a;$('#ld').textContent=w.d;$('#lw').href=film(w)}
+function openLB(id,i){li=FL.findIndex(x=>x.w.id===id&&x.i===i);showLB();$('#lb').showModal()}
+const lm=d=>{li=(li+d+FL.length)%FL.length;showLB()};$('#lp').onclick=()=>lm(-1);$('#ln').onclick=()=>lm(1);$('#lc').onclick=()=>$('#lb').close();$('#lb').onclick=e=>{if(e.target.id==='lb')$('#lb').close()};$('#lb').onkeydown=e=>{if(e.key==='ArrowRight')lm(1);if(e.key==='ArrowLeft')lm(-1)};
+
+/* ===== QR-арт: картина становится кодом ===== */
+qrcode.stringToBytes=s=>Array.from(new TextEncoder().encode(s));
+function matrix(t){const mk=(v,l)=>{const q=qrcode(v,l);q.addData(t);q.make();return q};let q,l='H';try{q=mk(0,'H')}catch(e){l='M';q=mk(0,'M')}if(q.getModuleCount()<45)q=mk(7,l);const n=q.getModuleCount();return{n,d:(r,c)=>q.isDark(r,c)}}
+const PAL={cu:['Медь',[8,12,14],[196,132,100],[255,236,218]],bw:['Чёрный квадрат',[10,10,10],[128,126,122],[246,240,230]],red:['Алый',[16,4,6],[214,40,32],[255,226,208]],mal:['Малахит',[3,20,16],[28,150,112],[220,250,232]],own:['Как на картине']};
+const FORM={dot:'Жемчуг',sq:'Квадрат',gem:'Самоцвет',str:'Струна'};
+const SRC=[['ship','Корабль'],['ptushko','Птушко'],['sails','Паруса'],['flower','Цветок'],['swan','Лебедь']];
+const S={src:'ptushko',form:'dot',pal:'cu',img:null};const ac2=$('#art'),cx=ac2.getContext('2d',{willReadFrequently:true});let job=0,url='',artOK=false,mineArt=false;
+const cnv=(w,h=w)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d',{willReadFrequently:true})]};
+function render(k){const q=matrix(url),n=q.n,pad=2,mod=Math.floor(1176/(n+pad*2)),Z=n*mod,T=Z+pad*2*mod;ac2.width=ac2.height=T;
+ const[ic,ix]=cnv(Z),im=S.img,sd=Math.min(im.width,im.height);ix.imageSmoothingQuality='high';ix.drawImage(im,(im.width-sd)/2,(im.height-sd)*(S.src==='own'?.35:.5),sd,sd,0,0,Z,Z);
+ const id=ix.getImageData(0,0,Z,Z),d=id.data,hist=new Uint32Array(256);for(let i=0;i<d.length;i+=16)hist[(d[i]*.3+d[i+1]*.59+d[i+2]*.11)|0]++;const tot=d.length/16;let a=0,lo=0,hi=255;for(;lo<200&&(a+=hist[lo])<tot*.02;lo++);a=0;for(;hi>60&&(a+=hist[hi])<tot*.015;hi--);const sp=Math.max(40,hi-lo),P=PAL[S.pal];
+ for(let i=0;i<d.length;i+=4){let l=clamp(((d[i]*.3+d[i+1]*.59+d[i+2]*.11)-lo)/sp);if(P[1]){l=Math.pow(l,.85);const u=l<.5?l*2:l*2-1,x=l<.5?P[1]:P[2],y=l<.5?P[2]:P[3];for(let c=0;c<3;c++)d[i+c]=x[c]+(y[c]-x[c])*u}else for(let c=0;c<3;c++)d[i+c]=clamp((d[i+c]-lo)/sp)*255}ix.putImageData(id,0,0);
+ const[,sx]=cnv(n);sx.imageSmoothingQuality='high';sx.drawImage(ic,0,0,n,n);const s=sx.getImageData(0,0,n,n).data;
+ const K0=.04+.26*k,K1=.26+.34*k,R0=.13+.10*k,R1=.17+.06*k;const[oc,ox]=cnv(n);const od=ox.createImageData(n,n);const mm=[];
+ for(let r=0;r<n;r++)for(let c=0;c<n;c++){const i=(r*n+c)*4,L=(s[i]*.3+s[i+1]*.59+s[i+2]*.11)/255,dk=q.d(r,c),m=dk?clamp((L-.2)/.45):clamp((.74-L)/.45);mm.push(m);const v=dk?0:255;od.data[i]=od.data[i+1]=od.data[i+2]=v;od.data[i+3]=255*clamp((K0+K1*m)*(dk?.92:1))}
+ ox.putImageData(od,0,0);const pal=P[1]?P:PAL.cu,ink=`rgb(${pal[1].map(v=>v*.8|0)})`,pap=`rgb(${pal[3]})`;cx.fillStyle=pap;cx.fillRect(0,0,T,T);cx.save();cx.translate(pad*mod,pad*mod);cx.drawImage(ic,0,0);cx.imageSmoothingEnabled=true;cx.drawImage(oc,0,0,Z,Z);
+ const fnd=(r,c)=>(r<8&&c<8)||(r<8&&c>n-9)||(r>n-9&&c<8);
+ for(let r=0;r<n;r++)for(let c=0;c<n;c++){if(fnd(r,c))continue;const R=mod*(R0+R1*mm[r*n+c]),X=(c+.5)*mod,Y=(r+.5)*mod;cx.fillStyle=q.d(r,c)?ink:pap;cx.beginPath();if(S.form==='dot')cx.arc(X,Y,R,0,7);else if(S.form==='sq')cx.rect(X-R*.9,Y-R*.9,R*1.8,R*1.8);else if(S.form==='gem'){const g=R*1.22;cx.moveTo(X,Y-g);cx.lineTo(X+g,Y);cx.lineTo(X,Y+g);cx.lineTo(X-g,Y)}else cx.roundRect(X-R*.72,Y-mod*.47,R*1.44,mod*.94,R*.72);cx.fill()}
+ for(const[r,c]of[[0,0],[0,n-7],[n-7,0]]){const x=c*mod,y=r*mod,b=(i,f)=>{cx.fillStyle=f;cx.fillRect(x+i*mod,y+i*mod,(7-2*i)*mod,(7-2*i)*mod)};cx.fillStyle=pap;const x0=Math.max(0,x-mod),y0=Math.max(0,y-mod);cx.fillRect(x0,y0,Math.min(Z,x+8*mod)-x0,Math.min(Z,y+8*mod)-y0);b(0,ink);b(1,pap);b(2,ink)}cx.restore()}
+function reads(){let ok=0;for(const z of[420,600]){const[c,x]=cnv(z+60);x.fillStyle='#fff';x.fillRect(0,0,z+60,z+60);x.imageSmoothingQuality='high';x.drawImage(ac2,30,30,z,z);const r=jsQR(x.getImageData(0,0,z+60,z+60).data,z+60,z+60,{inversionAttempts:'dontInvert'});if(r&&r.data===url)ok++}return ok}
+const say=(c,t)=>{const e=$('#stat');e.className='stat '+c;e.lastElementChild.textContent=t};
+$('.mk').addEventListener('click',()=>mineArt=true,true);$('.mk').addEventListener('input',()=>mineArt=true,true);
+async function make(){const me=++job;endGame();url=$('#url').value.trim()||'https://www.rea.ru';if(S.src!=='own')S.img=await loadImg(`img/s_${S.src}.jpg`);if(me!==job||!S.img)return;let k=+$('#kk').value/100,ok=0;const k0=k;try{render(k);await new Promise(r=>setTimeout(r));if(me!==job)return;ok=reads();while(!ok&&k<1){k=Math.min(1,k+.12);render(k);await new Promise(r=>setTimeout(r));if(me!==job)return;ok=reads()}}catch(e){say('no','Ссылка слишком длинная для кода');return}
+ artOK=!!ok;say(ok?'ok':'no',ok?(k>k0+.01?'Код читается. Страница чуть усилила модули':'Код читается. Наведите камеру телефона'):'Код пока не читается. Сдвиньте баланс вправо');finArt()}
+let db1;const later=()=>{clearTimeout(db1);db1=setTimeout(make,160)};
+const seg=(el,o,key)=>{const e=$(el),d=()=>e.innerHTML=Object.entries(o).map(([k,v])=>`<button class="chip" aria-pressed="${S[key]===k}" data-k="${k}">${Array.isArray(v)?v[0]:v}</button>`).join('');d();e.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;S[key]=b.dataset.k;d();pluck(N[Object.keys(o).indexOf(S[key])+3]);make()}};seg('#forms',FORM,'form');seg('#pals',PAL,'pal');
+const dsrc=()=>$('#srcs').innerHTML=SRC.map(([k,t])=>`<button aria-pressed="${S.src===k}" data-k="${k}"><img src="${A(`img/s_${k}.jpg`)}" alt="">${t}</button>`).join('');dsrc();
+$('#srcs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.src=b.dataset.k;dsrc();make()};
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image;i.onload=()=>{const m=Math.min(1,1600/Math.max(i.naturalWidth,i.naturalHeight)),[c,x]=cnv(i.naturalWidth*m|0,i.naturalHeight*m|0);x.drawImage(i,0,0,c.width,c.height);S.img=c;S.src='own';dsrc();make();URL.revokeObjectURL(i.src)};i.onerror=()=>toast('Этот файл не открылся. Подойдёт JPG или PNG');i.src=URL.createObjectURL(f)};
+$('#kk').oninput=later;$('#url').oninput=()=>{clearTimeout(db1);db1=setTimeout(make,450)};
+function poster(){const[c,x]=cnv(1600,2133);x.fillStyle='#0a0f11';x.fillRect(0,0,1600,2133);x.fillStyle='#f6e9dc';x.textBaseline='alphabetic';x.font='500 250px Corm';x.fillText('К',96,300);const w=x.measureText('К').width;drawSq2(x,104+w,118,92);x.fillStyle='#f6e9dc';x.font='500 66px Corm';x.fillText('Креатив в квадрате',400,190);x.font='400 34px Man';x.fillStyle='#c99880';x.fillText('Галерея QR-арта, посвящённая Александру Птушко',402,250);x.drawImage(ac2,96,356,1408,1408);x.fillStyle='#f6e9dc';x.font='500 58px Corm';x.fillText($('#nm').value.trim()||'Ваш QR-арт',96,1880);x.font='400 34px Man';x.fillStyle='#c99880';x.fillText('Университет талантливых людей',96,1950);x.fillText('Высшая школа креативных индустрий',96,2000);const l=$('.lg.l');if(l.naturalWidth)x.drawImage(l,1504-92*l.naturalWidth/l.naturalHeight,1925,92*l.naturalWidth/l.naturalHeight,92);const v=$('.lg.l.v');if(v.naturalWidth)x.drawImage(v,1504-92*l.naturalWidth/l.naturalHeight-40-92*v.naturalWidth/v.naturalHeight,1925,92*v.naturalWidth/v.naturalHeight,92);return c}
+$('#save').onclick=async()=>{await document.fonts.ready;const b=await new Promise(r=>poster().toBlob(r,'image/png')),name='k2-qr-art.png';if(dl){try{await dl.save({filename:name,data:b});toast('Плакат сохранён')}catch(e){}return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();toast('Плакат 1600 × 2133 готов')};
+/* игра */
+let G=null;function endGame(){G=null;$('#tiles').classList.remove('on');$('#play').textContent='Сыграть: собери квадрат'}
+$('#play').onclick=()=>{if(G)return endGame();const bg=`url(${ac2.toDataURL('image/jpeg',.88)})`,o=[...Array(9).keys()];do{for(let i=8;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}}while(o.some((v,i)=>v===i));G={o,sel:null,n:0,t:Date.now()};const T=$('#tiles');T.classList.add('on');$('#play').textContent='Сдаюсь';say('','Меняйте части местами: нажмите на одну, потом на другую');
+ T.innerHTML=o.map((_,i)=>`<button data-i="${i}" aria-label="Часть ${i+1}"></button>`).join('');const B=[...T.children],d=()=>B.forEach((b,i)=>{b.style.backgroundImage=bg;b.style.backgroundPosition=`${G.o[i]%3*50}% ${(G.o[i]/3|0)*50}%`;b.classList.toggle('sel',G.sel===i)});d();
+ T.onclick=e=>{const b=e.target.closest('button');if(!b||!G)return;const i=+b.dataset.i;if(G.sel===null)G.sel=i;else{if(G.sel!==i){[G.o[i],G.o[G.sel]]=[G.o[G.sel],G.o[i]];G.n++;pluck(N[(G.n*2)%10])}G.sel=null}d();if(G.o.every((v,k)=>v===k)){const s=Math.round((Date.now()-G.t)/1000),m=G.n;endGame();say('ok',`Квадрат собран за ${s} с, обменов: ${m}. Код снова читается`);[0,2,4,5,7].forEach((k,j)=>setTimeout(()=>pluck(N[k+2]),j*110))}}};
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();make()}},{rootMargin:'900px'}).observe($('#b4'));
+
+/* ===== выход из квадрата, лица, прогресс ===== */
+const fi=$('#fi');fi.src=A('img/lens_b.jpg');function finArt(){if(mineArt)$('#fp').textContent='Вы дошли до конца. Последнее место на стене занимает ваш арт';if(artOK&&mineArt)fi.src=ac2.toDataURL('image/jpeg',.9)}
+const pr=$('#prog');pr.innerHTML='<i></i>'.repeat(16);const pi=[...pr.children],ord=[5,6,10,9,8,4,0,1,2,3,7,11,15,14,13,12];
+const CR=[['Креативные директоры','Мария Александровна Першина, Юрий Юрьевич Юрченко'],['Идея лендинга и онлайн-выставки, разработка','Юрий Юрченко'],['Путь «былина, фильм, QR-плакат», концепция «Талант в новом формате»','Мария Суворкина, Кэтэлина Нестеренко, Дарья Салаева'],['Концепция «Сказки, которые оживают»','Задирака'],...W.filter(w=>w.a).map(w=>['QR-арт «'+w.t+'»',w.a])];
+$('#cr').innerHTML=CR.map(c=>`<div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join('');
+const fin=$('#fin'),ft=$('#authors'),fc=$('#faces');let q=false;
+function scr(){q=false;const H=innerHeight,Wd=innerWidth,mx=document.documentElement.scrollHeight-H,p=clamp(scrollY/mx),on=Math.min(16,Math.floor(p*16.3));pi.forEach((e,i)=>e.classList.toggle('on',ord.indexOf(i)<on));pr.classList.toggle('full',on>=16);
+ const r=fin.getBoundingClientRect(),t=clamp(-r.top/(r.height-H)),e=ease(clamp(t/.62)),s=Math.min(H*.62,Wd*.8),bk=$('#bk');bk.style.clipPath=`inset(${mixn(0,(H-s)/2-H*.03,e)}px ${mixn(0,(Wd-s)/2,e)}px ${mixn(0,(H-s)/2+H*.03,e)}px)`;const a=ease(clamp((t-.6)/.2));fi.style.cssText=`width:${s*.9}px;height:${s*.9}px;opacity:${a};transform:translateY(${-H*.03}px)`;$('#fh').style.opacity=1-a;$('#fp').style.opacity=a;
+ $('#top').classList.toggle('onlight',r.top<-(r.height-H)*.34);$('#top').classList.toggle('solid',scrollY>H*.9);
+ const f=fc.getBoundingClientRect(),j=ease(clamp((H*1.0-f.top)/(H*.62)));$('#fL').setAttribute('transform',`translate(${-120*(1-j)} 0) rotate(${-9*(1-j)} 200 240)`);$('#fR').setAttribute('transform',`translate(${120*(1-j)} 0) rotate(${9*(1-j)} 200 240)`);$('#fN').style.opacity=1-j*.0}
+addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(scr)}},{passive:true});addEventListener('resize',scr);scr();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.fade').forEach(e=>io.observe(e));
+}
+</script></body></html>
